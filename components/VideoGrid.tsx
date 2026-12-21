@@ -21,6 +21,14 @@ export default function VideoGrid({
     const reduce = window.matchMedia(
       "(prefers-reduced-motion: reduce)",
     ).matches;
+    // iPhone plays a video by itself only when "muted" and "playsinline" are real attributes.
+    const play = (v: HTMLVideoElement) => {
+      v.muted = true;
+      v.defaultMuted = true;
+      v.setAttribute("muted", "");
+      v.setAttribute("playsinline", "");
+      v.play().catch(() => {});
+    };
     const io = new IntersectionObserver(
       (es) =>
         es.forEach((e) => {
@@ -28,14 +36,31 @@ export default function VideoGrid({
           if (e.isIntersecting) {
             if (!v.poster) v.poster = v.dataset.poster!;
             if (reduce) return;
-            if (!v.src) v.src = v.dataset.src!;
-            v.play().catch(() => {});
+            if (!v.getAttribute("src")) {
+              v.src = v.dataset.src!;
+              v.addEventListener("canplay", () => play(v), { once: true });
+            }
+            play(v);
           } else v.pause();
         }),
       { rootMargin: "200px 0px", threshold: 0.01 },
     );
+    // Low power mode holds autoplay until the visitor touches the page.
+    const kick = () =>
+      vids.forEach((v) => {
+        if (v.getAttribute("src") && v.paused && !reduce) {
+          const r = v.getBoundingClientRect();
+          if (r.bottom > 0 && r.top < innerHeight) play(v);
+        }
+      });
+    window.addEventListener("touchstart", kick, { passive: true });
+    window.addEventListener("scroll", kick, { passive: true });
     vids.forEach((v) => io.observe(v));
-    return () => io.disconnect();
+    return () => {
+      io.disconnect();
+      window.removeEventListener("touchstart", kick);
+      window.removeEventListener("scroll", kick);
+    };
   }, []);
 
   useEffect(() => {
@@ -57,11 +82,12 @@ export default function VideoGrid({
               aria-label={`צפייה עם קול: ${it.label}`}
             >
               <video
-                data-src={it.src}
+                data-src={it.src.replace(/\.mp4$/, "-preview.mp4")}
                 data-poster={it.poster}
                 muted
                 loop
                 playsInline
+                autoPlay
                 preload="none"
                 aria-hidden="true"
               />
