@@ -524,6 +524,9 @@ ol {
   .hero-in {
     padding-bottom: 56px;
   }
+  .hero-shade {
+    background: linear-gradient(to top, rgba(12, 11, 10, 0.92) 0%, rgba(12, 11, 10, 0.7) 45%, rgba(12, 11, 10, 0.15) 75%);
+  }
   .hero-cta .btn {
     flex: 1 1 100%;
   }
@@ -1597,6 +1600,7 @@ fieldset.types {
     transform: none;
   }
   .mobile-bar a {
+    color: #fff;
     height: 46px;
     border-radius: 999px;
     display: flex;
