@@ -1,7 +1,6 @@
 "use client";
 import { useEffect, useRef, useState } from "react";
 import { IconPause, IconPlay } from "./Icons";
-import { whenIdle } from "@/lib/idle";
 
 export default function HeroVideo() {
   const d = useRef<HTMLVideoElement>(null);
@@ -24,18 +23,16 @@ export default function HeroVideo() {
       setPaused(true);
       return;
     }
-    // Only the video for this screen is downloaded, and only after the page has loaded:
-    // the poster shows first, so the video never delays the first paint.
+    // The inline script below already set the source while the page was still loading;
+    // this is the fallback if it did not run.
     const src = mobile ? "/videos/hero-mobile.mp4" : "/videos/hero-desktop.mp4";
     const tryPlay = () => v.play().catch(() => {});
-    whenIdle(() => {
-      if (!v.currentSrc) {
-        v.src = src;
-        v.load();
-      }
-      v.addEventListener("loadeddata", tryPlay, { once: true });
-      tryPlay();
-    });
+    if (!v.getAttribute("src")) {
+      v.src = src;
+      v.load();
+    }
+    v.addEventListener("loadeddata", tryPlay, { once: true });
+    tryPlay();
     // Low power mode blocks autoplay until the first touch or scroll.
     const kick = () => {
       if (v.paused) tryPlay();
@@ -78,6 +75,12 @@ export default function HeroVideo() {
           preload="none"
         ></video>
       </div>
+      {/* Starts the right video as soon as the HTML is parsed, without waiting for the page's scripts. */}
+      <script
+        dangerouslySetInnerHTML={{
+          __html: `(function(){try{if(matchMedia("(prefers-reduced-motion: reduce)").matches)return;var m=matchMedia("(max-width: 760px)").matches;var v=document.querySelector(".hero-media ."+(m?"m":"d"));if(!v)return;v.muted=true;v.setAttribute("muted","");v.setAttribute("playsinline","");v.setAttribute("autoplay","");v.preload="auto";v.src=m?"/videos/hero-mobile.mp4":"/videos/hero-desktop.mp4";var p=v.play();if(p&&p.catch)p.catch(function(){})}catch(e){}})();`,
+        }}
+      />
       <button
         className="hero-pause"
         onClick={toggle}
