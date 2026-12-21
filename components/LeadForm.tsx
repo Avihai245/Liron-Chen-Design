@@ -2,9 +2,9 @@
 import { useState } from "react";
 import { PROJECT_TYPES } from "@/lib/site";
 
-type Props = { id: string; cta?: string };
+type Props = { id: string; cta?: string; title?: string; sub?: string };
 
-export default function LeadForm({ id, cta = "דברו איתי" }: Props) {
+export default function LeadForm({ id, cta = "דברו איתי", title, sub }: Props) {
   const [state, setState] = useState<"idle" | "sending" | "done">("idle");
   const [err, setErr] = useState("");
 
@@ -66,6 +66,12 @@ export default function LeadForm({ id, cta = "דברו איתי" }: Props) {
   const f = (n: string) => `${id}-${n}`;
   return (
     <form className="form-card" onSubmit={submit} noValidate>
+      {title && (
+        <div className="form-head">
+          <h3>{title}</h3>
+          {sub && <p>{sub}</p>}
+        </div>
+      )}
       <div className="form-grid">
         <div className="field">
           <label htmlFor={f("name")}>שם מלא *</label>
@@ -126,14 +132,16 @@ export default function LeadForm({ id, cta = "דברו איתי" }: Props) {
           </span>
         </label>
         <div className="full form-foot">
-          <button className="btn btn-solid btn-lg" type="submit" disabled={state === "sending"}>
-            {state === "sending" ? "שולח..." : cta}
+          <button className="btn btn-gold" type="submit" disabled={state === "sending"}>
+            {state === "sending" ? "שולח..." : cta} <span aria-hidden="true">←</span>
           </button>
           <p className={`form-msg${err ? " err" : ""}`} role="alert" aria-live="polite">
             {err}
           </p>
         </div>
-        <p className="full secure">* הנתונים שלכם מאובטחים ולא יועברו לצד שלישי.</p>
+        <p className="full secure">
+          הנתונים שלכם מאובטחים ולא יועברו לצד שלישי.
+        </p>
       </div>
     </form>
   );

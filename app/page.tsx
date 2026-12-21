@@ -2,7 +2,7 @@ import Header from "@/components/Header";
 import HeroVideo from "@/components/HeroVideo";
 import LeadForm from "@/components/LeadForm";
 import Projects from "@/components/Projects";
-import VideoStrip from "@/components/VideoStrip";
+import VideoGrid from "@/components/VideoGrid";
 import Reviews from "@/components/Reviews";
 import Counter from "@/components/Counter";
 import Legal from "@/components/Legal";
@@ -10,17 +10,78 @@ import Effects from "@/components/Effects";
 import CookieBanner from "@/components/CookieBanner";
 import A11yWidget from "@/components/A11yWidget";
 import FooterLinks from "@/components/FooterLinks";
+import Manifesto from "@/components/Manifesto";
+import ProcessStory from "@/components/ProcessStory";
+import Parallax from "@/components/Parallax";
 import { IconPhone, IconWhatsapp } from "@/components/Icons";
-import {
-  ABOUT_POINTS,
-  FAQ,
-  PROCESS,
-  SERVICES,
-  SITE,
-  STATS,
-  TOURS,
-  VIDEO_REVIEWS,
-} from "@/lib/site";
+import { ABOUT_POINTS, FAQ, SERVICES, SITE, STATS, TOURS, VIDEO_REVIEWS } from "@/lib/site";
+
+const STRIP_1 = ["g-03", "p-hitower-sm", "g-05", "g-12", "p-modiin-sm", "g-10", "p-lobby-sm", "g-04"];
+const STRIP_2 = ["g-08", "p-pt-sm", "g-11", "p-moshav-reno-sm", "g-06", "p-medassis-sm", "g-09", "p-safeshare-sm"];
+
+const PERKS = [
+  "שיחת ייעוץ ראשונית ללא התחייבות",
+  "ליווי אישי מהתכנון ועד מסירת המפתח",
+  "התאמה לתקציב ופתרונות יצירתיים",
+  "חוזרים אליכם בהקדם",
+];
+
+function LeadSection({
+  id,
+  formId,
+  title,
+  lead,
+  cta,
+  eyebrow,
+}: {
+  id?: string;
+  formId: string;
+  title: string;
+  lead: string;
+  cta: string;
+  eyebrow: string;
+}) {
+  return (
+    <section className="lead-sec" id={id} aria-labelledby={`${formId}-t`}>
+      <img className="lead-bg" src="/img/p-hitower-sm.webp" alt="" aria-hidden="true" loading="lazy" data-parallax="6" />
+      <div className="wrap lead-wrap">
+        <div className="lead-intro rv">
+          <p className="eyebrow">{eyebrow}</p>
+          <h2 id={`${formId}-t`} className="h-xl">
+            {title}
+          </h2>
+          <p className="lead">{lead}</p>
+          <ul className="perks">
+            {PERKS.map((p) => (
+              <li key={p}>{p}</li>
+            ))}
+          </ul>
+          <figure className="mini-rev">
+            <img src="/img/about-2-sm.webp" alt="" aria-hidden="true" loading="lazy" />
+            <figcaption>
+              <span className="stars" aria-label="5 כוכבים">
+                ★★★★★
+              </span>
+              <p>״זכינו בך אכן מעצבת על!!!״</p>
+              <small>רותם וקובי בנגייב, מודיעין</small>
+            </figcaption>
+          </figure>
+          <div className="direct">
+            <a href={SITE.whatsappHref} target="_blank" rel="noopener">
+              <IconWhatsapp size={20} /> וואטסאפ
+            </a>
+            <a href={SITE.phoneHref}>
+              <IconPhone size={18} /> <span dir="ltr">{SITE.phone}</span>
+            </a>
+          </div>
+        </div>
+        <div className="rv">
+          <LeadForm id={formId} cta={cta} title="קביעת פגישת ייעוץ" sub="השאירו פרטים ולירון תחזור אליכם אישית." />
+        </div>
+      </div>
+    </section>
+  );
+}
 
 export default function Page() {
   return (
@@ -84,27 +145,23 @@ export default function Page() {
         </section>
 
         {/* ABOUT */}
-        <section className="sec about" id="about" aria-labelledby="about-t">
+        <section className="sec alt about" id="about" aria-labelledby="about-t">
           <div className="wrap about-in">
             <figure className="about-img rv">
-              <img
-                src="/img/about-2-sm.webp"
-                srcSet="/img/about-2-sm.webp 800w, /img/about-2.webp 1600w"
-                sizes="(max-width: 760px) 92vw, 40vw"
-                alt="לירון חן, מעצבת פנים, יושבת על כורסה בחלל שעיצבה"
-                loading="lazy"
-                width={800}
-                height={1200}
-              />
-              <img
-                className="about-logo"
-                src="/img/lb.png"
-                alt=""
-                aria-hidden="true"
-                loading="lazy"
-                width={110}
-                height={174}
-              />
+              <div className="about-frame">
+                <img
+                  className="main"
+                  data-parallax="5"
+                  src="/img/about-2-sm.webp"
+                  srcSet="/img/about-2-sm.webp 800w, /img/about-2.webp 1600w"
+                  sizes="(max-width: 860px) 92vw, 42vw"
+                  alt="לירון חן, מעצבת פנים, יושבת על כורסה בחלל שעיצבה"
+                  loading="lazy"
+                  width={800}
+                  height={1000}
+                />
+              </div>
+              <img className="about-logo" src="/img/lw.png" alt="" aria-hidden="true" loading="lazy" width={116} height={143} />
             </figure>
             <div className="about-txt rv">
               <p className="eyebrow">אודות</p>
@@ -115,22 +172,28 @@ export default function Page() {
                 מעצבת פנים והום סטיילינג במגזר הפרטי והעסקי. בעלת ניסיון של כ-8 שנים בתחום עם תשוקה
                 אדירה לעולם העיצוב והאסתטיקה.
               </p>
-              <p>
+              <p className="lead">
                 הקו המנחה אותי הוא עיצוב על-זמני תוך שמירה על קווים נקיים, שילוב בין פרקטיות
-                ופונקציונליות וחיבור של חומרים וטקסטורות. אני מאמינה שכל חלל צריך לספר את הסיפור של
-                האנשים שחיים בו.
+                ופונקציונליות וחיבור של חומרים וטקסטורות.
               </p>
               <ul className="ticks">
                 {ABOUT_POINTS.map((p) => (
                   <li key={p}>{p}</li>
                 ))}
               </ul>
-              <a className="btn btn-dark" href="#contact">
+              <a className="btn btn-solid" href="#contact">
                 בואו נדבר
               </a>
             </div>
           </div>
         </section>
+
+        {/* MANIFESTO */}
+        <Manifesto
+          eyebrow="הפילוסופיה שלי"
+          text="אני מאמינה שכל חלל צריך לספר את הסיפור של האנשים שחיים בו."
+          sig="Liron Chen"
+        />
 
         {/* SERVICES */}
         <section className="sec services" id="services" aria-labelledby="srv-t">
@@ -140,9 +203,7 @@ export default function Page() {
               <h2 id="srv-t" className="h-xl">
                 שירותי המשרד
               </h2>
-              <p className="lead">
-                מעטפת מלאה של פתרונות עיצוב המותאמים אישית לצרכים, לתקציב ולחלומות שלכם.
-              </p>
+              <p className="lead">מעטפת מלאה של פתרונות עיצוב המותאמים אישית לצרכים, לתקציב ולחלומות שלכם.</p>
             </div>
             <ul className="srv-grid">
               {SERVICES.map((s, i) => (
@@ -165,64 +226,29 @@ export default function Page() {
         </section>
 
         {/* FORM 1 */}
-        <section className="sec dark form-sec" id="contact" aria-labelledby="c-t">
-          <div className="wrap form-wrap">
-            <div className="form-intro rv">
-              <p className="eyebrow light">פגישת ייעוץ</p>
-              <h2 id="c-t" className="h-xl">
-                בואו נתחיל לדבר על החלום שלכם
-              </h2>
-              <p className="lead">
-                השאירו פרטים ונחזור אליכם לשיחת ייעוץ קצרה שבה נבין יחד איך אפשר להפוך את החלל שלכם
-                למדויק עבורכם.
-              </p>
-              <div className="direct">
-                <a href={SITE.whatsappHref} target="_blank" rel="noopener">
-                  <IconWhatsapp size={20} /> וואטסאפ
-                </a>
-                <a href={SITE.phoneHref}>
-                  <IconPhone size={18} /> <span dir="ltr">{SITE.phone}</span>
-                </a>
-              </div>
-            </div>
-            <div className="rv">
-              <LeadForm id="contact-top" />
-            </div>
-          </div>
-        </section>
+        <LeadSection
+          id="contact"
+          formId="contact-top"
+          eyebrow="פגישת ייעוץ"
+          title="בואו נתחיל לדבר על החלום שלכם"
+          lead="השאירו פרטים ונחזור אליכם לשיחת ייעוץ קצרה שבה נבין יחד איך אפשר להפוך את החלל שלכם למדויק עבורכם."
+          cta="דברו איתי"
+        />
 
-        {/* PROCESS */}
-        <section className="sec process" id="process" aria-labelledby="pr-t">
-          <div className="wrap">
-            <div className="sec-head rv">
-              <p className="eyebrow">איך זה עובד?</p>
-              <h2 id="pr-t" className="h-xl">
-                תהליך העבודה שלנו
-              </h2>
-            </div>
-            <ol className="steps">
-              {PROCESS.map((p, i) => (
-                <li key={p.title} className="step rv">
-                  <span className="step-n">0{i + 1}</span>
-                  <h3>{p.title}</h3>
-                  <p>{p.text}</p>
-                </li>
-              ))}
-            </ol>
-          </div>
-        </section>
+        {/* PROCESS (pinned) */}
+        <ProcessStory />
 
         {/* VIDEO REVIEWS */}
-        <section className="sec dark reels" id="reviews" aria-labelledby="rv-t">
+        <section className="sec alt reels" id="reviews" aria-labelledby="rv-t">
           <div className="wrap">
-            <div className="sec-head rv">
-              <p className="eyebrow light">מה אומרים עלינו</p>
+            <div className="sec-head center rv">
+              <p className="eyebrow c">מה אומרים עלינו</p>
               <h2 id="rv-t" className="h-xl">
                 הסיפורים מאחורי העיצוב
               </h2>
               <p className="lead">לקוחות ממליצים, במילים שלהם. לחצו על סרטון כדי לצפות עם קול.</p>
             </div>
-            <VideoStrip items={VIDEO_REVIEWS} />
+            <VideoGrid items={VIDEO_REVIEWS} />
           </div>
         </section>
 
@@ -239,10 +265,25 @@ export default function Page() {
               </p>
             </div>
             <Projects />
-            <div className="tours">
-              <h3 className="h-md rv">סיור בפרויקטים</h3>
-              <VideoStrip items={TOURS} sound={false} />
+          </div>
+        </section>
+
+        {/* MARQUEE + TOURS */}
+        <section className="strips alt" aria-label="הצצה לפרויקטים">
+          {[STRIP_1, STRIP_2].map((row, r) => (
+            <div className="strip-wrap" key={r} aria-hidden="true">
+              <div className={`strip${r ? " strip-2" : ""}`}>
+                {[...row, ...row].map((n, i) => (
+                  <figure key={i}>
+                    <img src={`/img/${n}.webp`} alt="" loading="lazy" decoding="async" width={400} height={300} />
+                  </figure>
+                ))}
+              </div>
             </div>
+          ))}
+          <div className="wrap tours">
+            <h3 className="h-md rv">סיור בפרויקטים</h3>
+            <VideoGrid items={TOURS} two />
           </div>
         </section>
 
@@ -260,7 +301,7 @@ export default function Page() {
         </section>
 
         {/* FAQ */}
-        <section className="sec faq" id="faq" aria-labelledby="faq-t">
+        <section className="sec alt faq" id="faq" aria-labelledby="faq-t">
           <div className="wrap faq-in">
             <div className="sec-head rv">
               <p className="eyebrow">שאלות ותשובות</p>
@@ -281,23 +322,13 @@ export default function Page() {
         </section>
 
         {/* FORM 2 */}
-        <section className="sec dark form-sec final" aria-labelledby="c2-t">
-          <img className="final-bg" src="/img/p-hitower-sm.webp" alt="" aria-hidden="true" loading="lazy" />
-          <div className="wrap form-wrap">
-            <div className="form-intro rv">
-              <img className="final-logo" src="/img/lw.png" alt="לירון חן עיצוב פנים" width={140} height={173} loading="lazy" />
-              <h2 id="c2-t" className="h-xl">
-                בואו נתחיל לעצב את הבית שלכם
-              </h2>
-              <p className="lead">
-                השאירו פרטים ונחזור אליכם בהקדם לשיחת ייעוץ ראשונית ללא התחייבות.
-              </p>
-            </div>
-            <div className="rv">
-              <LeadForm id="contact-bottom" cta="שלח" />
-            </div>
-          </div>
-        </section>
+        <LeadSection
+          formId="contact-bottom"
+          eyebrow="בואו נתחיל"
+          title="בואו נתחיל לעצב את הבית שלכם"
+          lead="השאירו פרטים ונחזור אליכם בהקדם לשיחת ייעוץ ראשונית ללא התחייבות."
+          cta="שלח"
+        />
       </main>
 
       <footer className="ftr">
@@ -309,6 +340,7 @@ export default function Page() {
 
       <Legal />
       <Effects />
+      <Parallax />
       <CookieBanner />
       <A11yWidget />
     </>

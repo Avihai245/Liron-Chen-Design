@@ -72,8 +72,12 @@ export default function Effects() {
     const fine = window.matchMedia("(pointer: fine)").matches;
     if (!reduce && fine)
       (async () => {
-        const { default: Lenis } = await import("lenis");
-        lenis = new Lenis({ lerp: 0.11, smoothWheel: true }) as unknown as LenisLike;
+        const [{ default: Lenis }, { ScrollTrigger }] = await Promise.all([
+          import("lenis"),
+          import("gsap/ScrollTrigger"),
+        ]);
+        lenis = new Lenis({ lerp: 0.1, smoothWheel: true }) as unknown as LenisLike;
+        (lenis as unknown as { on: (e: string, f: () => void) => void }).on("scroll", ScrollTrigger.update);
         const loop = (t: number) => {
           lenis!.raf(t);
           id = requestAnimationFrame(loop);
