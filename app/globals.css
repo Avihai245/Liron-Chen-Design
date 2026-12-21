@@ -2796,3 +2796,13 @@ html.a11y-still .rv,
     0 0 2px rgba(0, 0, 0, 0.9),
     0 1px 12px rgba(0, 0, 0, 0.9);
 }
+@media (max-width: 760px) {
+  .hero .eyebrow {
+    letter-spacing: 0.12em;
+    font-size: 13px;
+    gap: 10px;
+  }
+  .hero .eyebrow::before {
+    width: 26px;
+  }
+}
