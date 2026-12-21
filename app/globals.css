@@ -2588,14 +2588,13 @@ html.a11y-still .rv,
 }
 @media (max-width: 520px) {
   .wam {
-    align-items: end;
-    padding: 0;
+    padding: 12px;
   }
   .wam-card {
     width: 100%;
-    border-radius: 22px 22px 0 0;
-    padding: 24px 18px calc(18px + env(safe-area-inset-bottom));
-    max-height: 100dvh;
+    border-radius: 20px;
+    padding: 22px 16px 18px;
+    max-height: calc(100dvh - 24px);
   }
   .wam .form-grid {
     gap: 12px 10px;
@@ -2603,4 +2602,7 @@ html.a11y-still .rv,
   .wam-head h2 {
     font-size: 21px;
   }
+}
+.wam-card:focus {
+  outline: none;
 }

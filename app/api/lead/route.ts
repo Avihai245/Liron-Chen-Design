@@ -46,7 +46,10 @@ export async function POST(req: Request) {
   };
   const WEBHOOK = viaWa ? WA_WEBHOOK : LEAD_WEBHOOK;
   if (!WEBHOOK) {
-    console.error(viaWa ? "WA_WEBHOOK_URL is not set" : "LEAD_WEBHOOK_URL is not set", payload);
+    console.error(
+      viaWa ? "WA_WEBHOOK_URL is not set" : "LEAD_WEBHOOK_URL is not set",
+      payload,
+    );
     return NextResponse.json({ ok: false }, { status: 503 });
   }
   try {

@@ -32,7 +32,10 @@ export default function WaModal() {
     const root = document.documentElement;
     root.classList.add("modal-open");
     const el = card.current!;
-    el.querySelector<HTMLInputElement>("input")?.focus();
+    // On touch screens focus the dialog, not a field, so the keyboard doesn't jump up and hide it.
+    if (window.matchMedia("(pointer: coarse)").matches)
+      setTimeout(() => el.focus({ preventScroll: true }), 50);
+    else el.querySelector<HTMLInputElement>("input")?.focus();
     const onKey = (e: KeyboardEvent) => {
       if (e.key === "Escape") setOpen(false);
       if (e.key !== "Tab") return;
@@ -107,6 +110,7 @@ export default function WaModal() {
       <div
         ref={card}
         className="wam-card"
+        tabIndex={-1}
         role="dialog"
         aria-modal="true"
         aria-labelledby="wam-t"
