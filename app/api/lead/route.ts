@@ -1,7 +1,8 @@
 import { NextResponse } from "next/server";
 
-// Set LEAD_WEBHOOK_URL in Amplify (Merge AI inbound webhook).
-const WEBHOOK = process.env.LEAD_WEBHOOK_URL || "";
+// Set in Amplify: LEAD_WEBHOOK_URL (page forms) and WA_WEBHOOK_URL (WhatsApp pop-up).
+const LEAD_WEBHOOK = process.env.LEAD_WEBHOOK_URL || "";
+const WA_WEBHOOK = process.env.WA_WEBHOOK_URL || "";
 
 const clean = (v: unknown, max = 1000) =>
   typeof v === "string" ? v.trim().slice(0, max) : "";
@@ -43,8 +44,9 @@ export async function POST(req: Request) {
     privacy_consent: true,
     submitted_at: new Date().toISOString(),
   };
+  const WEBHOOK = viaWa ? WA_WEBHOOK : LEAD_WEBHOOK;
   if (!WEBHOOK) {
-    console.error("LEAD_WEBHOOK_URL is not set", payload);
+    console.error(viaWa ? "WA_WEBHOOK_URL is not set" : "LEAD_WEBHOOK_URL is not set", payload);
     return NextResponse.json({ ok: false }, { status: 503 });
   }
   try {
