@@ -474,7 +474,7 @@ ol {
   font-weight: 500;
   line-height: 1;
 }
-.stats span {
+.stats li > span {
   font-size: 14px;
   color: #d9d3cb;
 }
@@ -2830,4 +2830,75 @@ html.a11y-still .rv,
 .alt .btn-solid:hover {
   background: #8a693a;
   color: #fff;
+}
+
+/* Reviews: same height for every card, long ones cut with "read more" */
+.rev-track {
+  align-items: start;
+}
+.rev p {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 5;
+  overflow: hidden;
+  line-height: 1.75;
+  min-height: calc(1.75em * 5);
+  margin: 0;
+}
+.rev.open p {
+  -webkit-line-clamp: unset;
+  display: block;
+}
+.rev-more {
+  align-self: flex-start;
+  margin-top: 10px;
+  padding: 8px 0;
+  min-height: 44px;
+  background: none;
+  border: 0;
+  border-bottom: 1px solid currentColor;
+  color: var(--gold);
+  font: inherit;
+  font-size: 15px;
+  font-weight: 500;
+  cursor: pointer;
+}
+.rev-more:hover {
+  color: var(--cream);
+}
+.rev-more:focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: 3px;
+}
+.rev {
+  padding: 30px 26px 24px;
+}
+.rev-mark {
+  font-size: 64px;
+  height: 28px;
+}
+.rev-more-space {
+  display: block;
+  height: 54px;
+}
+
+/* Hero numbers: centred in their columns, the number itself large */
+.stats li {
+  justify-items: center;
+  text-align: center;
+  padding-inline: 12px;
+}
+.stats li + li {
+  padding-inline-start: 12px;
+}
+.stats strong span {
+  font: inherit;
+  color: inherit;
+  font-variant-numeric: tabular-nums;
+}
+@media (max-width: 760px) {
+  /* Keep the hero numbers clear of the accessibility button in the corner */
+  .hero-in {
+    padding-bottom: 124px;
+  }
 }
