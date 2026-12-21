@@ -9,6 +9,8 @@ frontend:
     build:
       commands:
         - nvm use 22
+        # Server code reads LEAD_WEBHOOK_URL at runtime; Amplify gives console vars to the build only.
+        - env | grep -E '^LEAD_WEBHOOK_URL=' >> .env.production || true
         - npm run build
   artifacts:
     baseDirectory: .next
