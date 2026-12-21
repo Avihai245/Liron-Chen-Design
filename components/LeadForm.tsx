@@ -34,10 +34,6 @@ export default function LeadForm({ id, cta = "דברו איתי", title, sub }: 
       mark("phone");
       return setErr("נא למלא מספר טלפון תקין");
     }
-    if (!/^\S+@\S+\.\S+$/.test(data.email || "")) {
-      mark("email");
-      return setErr("נא למלא כתובת מייל תקינה");
-    }
     if (!data.projectType) {
       mark("projectType");
       return setErr("נא לבחור את סוג הפרויקט");
@@ -100,18 +96,7 @@ export default function LeadForm({ id, cta = "דברו איתי", title, sub }: 
             dir="ltr"
           />
         </div>
-        <div className="field">
-          <label htmlFor={f("email")}>כתובת מייל *</label>
-          <input
-            id={f("email")}
-            name="email"
-            type="email"
-            autoComplete="email"
-            required
-            dir="ltr"
-          />
-        </div>
-        <div className="field">
+        <div className="field full">
           <label htmlFor={f("city")}>מיקום הפרויקט (עיר) *</label>
           <input
             id={f("city")}

@@ -21,7 +21,7 @@ export async function POST(req: Request) {
   if (
     !name ||
     phone.replace(/\D/g, "").length < 9 ||
-    (!viaWa && !/^\S+@\S+\.\S+$/.test(email)) ||
+    (email !== "" && !/^\S+@\S+\.\S+$/.test(email)) ||
     b.consent !== "yes"
   ) {
     return NextResponse.json({ ok: false, error: "invalid" }, { status: 400 });
