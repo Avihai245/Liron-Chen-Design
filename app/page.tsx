@@ -13,11 +13,38 @@ import FooterLinks from "@/components/FooterLinks";
 import Manifesto from "@/components/Manifesto";
 import ProcessStory from "@/components/ProcessStory";
 import Parallax from "@/components/Parallax";
+import WaModal from "@/components/WaModal";
 import { IconPhone, IconWhatsapp } from "@/components/Icons";
-import { ABOUT_POINTS, FAQ, SERVICES, SITE, STATS, TOURS, VIDEO_REVIEWS } from "@/lib/site";
+import {
+  ABOUT_POINTS,
+  FAQ,
+  SERVICES,
+  SITE,
+  STATS,
+  TOURS,
+  VIDEO_REVIEWS,
+} from "@/lib/site";
 
-const STRIP_1 = ["g-03", "p-hitower-sm", "g-05", "g-12", "p-modiin-sm", "g-10", "p-lobby-sm", "g-04"];
-const STRIP_2 = ["g-08", "p-pt-sm", "g-11", "p-moshav-reno-sm", "g-06", "p-medassis-sm", "g-09", "p-safeshare-sm"];
+const STRIP_1 = [
+  "g-03",
+  "p-hitower-sm",
+  "g-05",
+  "g-12",
+  "p-modiin-sm",
+  "g-10",
+  "p-lobby-sm",
+  "g-04",
+];
+const STRIP_2 = [
+  "g-08",
+  "p-pt-sm",
+  "g-11",
+  "p-moshav-reno-sm",
+  "g-06",
+  "p-medassis-sm",
+  "g-09",
+  "p-safeshare-sm",
+];
 
 const PERKS = [
   "שיחת ייעוץ ראשונית ללא התחייבות",
@@ -43,7 +70,14 @@ function LeadSection({
 }) {
   return (
     <section className="lead-sec" id={id} aria-labelledby={`${formId}-t`}>
-      <img className="lead-bg" src="/img/p-hitower-sm.webp" alt="" aria-hidden="true" loading="lazy" data-parallax="6" />
+      <img
+        className="lead-bg"
+        src="/img/p-hitower-sm.webp"
+        alt=""
+        aria-hidden="true"
+        loading="lazy"
+        data-parallax="6"
+      />
       <div className="wrap lead-wrap">
         <div className="lead-intro rv">
           <p className="eyebrow">{eyebrow}</p>
@@ -57,7 +91,12 @@ function LeadSection({
             ))}
           </ul>
           <figure className="mini-rev">
-            <img src="/img/about-2-sm.webp" alt="" aria-hidden="true" loading="lazy" />
+            <img
+              src="/img/about-2-sm.webp"
+              alt=""
+              aria-hidden="true"
+              loading="lazy"
+            />
             <figcaption>
               <span className="stars" aria-label="5 כוכבים">
                 ★★★★★
@@ -75,8 +114,16 @@ function LeadSection({
             </a>
           </div>
         </div>
-        <div className="rv">
-          <LeadForm id={formId} cta={cta} title="קביעת פגישת ייעוץ" sub="השאירו פרטים ולירון תחזור אליכם אישית." />
+        <div
+          className="rv form-anchor"
+          id={formId === "contact-top" ? "form" : undefined}
+        >
+          <LeadForm
+            id={formId}
+            cta={cta}
+            title="קביעת פגישת ייעוץ"
+            sub="השאירו פרטים ולירון תחזור אליכם אישית."
+          />
         </div>
       </div>
     </section>
@@ -99,10 +146,11 @@ export default function Page() {
               <span className="line2">לסיפורים מעוררי השראה</span>
             </h1>
             <p className="hero-sub">
-              עיצוב פנים מוקפד המשלב אסתטיקה, פונקציונליות וסגנון על-זמני המותאם בדיוק עבורכם.
+              עיצוב פנים מוקפד המשלב אסתטיקה, פונקציונליות וסגנון על-זמני המותאם
+              בדיוק עבורכם.
             </p>
             <div className="hero-cta">
-              <a className="btn btn-solid btn-lg" href="#contact">
+              <a className="btn btn-solid btn-lg" href="#form">
                 לקביעת פגישת ייעוץ
               </a>
               <a className="btn btn-ghost btn-lg" href="#projects">
@@ -133,9 +181,9 @@ export default function Page() {
             </span>
             <blockquote>
               <p>
-                לאורך כל הדרך, היא הפגינה מקצועיות יוצאת דופן, הייתה זמינה תמיד, והצליחה לשלב בין
-                עבודה מהירה ליעילות מרשימה. היא הצליחה לקלוע לטעמנו בצורה מדויקת, תוך הפגנת סבלנות,
-                חיוך ויחס אישי וחם.
+                לאורך כל הדרך, היא הפגינה מקצועיות יוצאת דופן, הייתה זמינה תמיד,
+                והצליחה לשלב בין עבודה מהירה ליעילות מרשימה. היא הצליחה לקלוע
+                לטעמנו בצורה מדויקת, תוך הפגנת סבלנות, חיוך ויחס אישי וחם.
               </p>
               <footer>
                 משה ועדית פורטל <span>· שוהם</span>
@@ -161,7 +209,15 @@ export default function Page() {
                   height={1000}
                 />
               </div>
-              <img className="about-logo" src="/img/lw.png" alt="" aria-hidden="true" loading="lazy" width={116} height={143} />
+              <img
+                className="about-logo"
+                src="/img/lw.png"
+                alt=""
+                aria-hidden="true"
+                loading="lazy"
+                width={116}
+                height={143}
+              />
             </figure>
             <div className="about-txt rv">
               <p className="eyebrow">אודות</p>
@@ -169,19 +225,19 @@ export default function Page() {
                 נעים להכיר, לירון חן
               </h2>
               <p className="lead">
-                מעצבת פנים והום סטיילינג במגזר הפרטי והעסקי. בעלת ניסיון של כ-8 שנים בתחום עם תשוקה
-                אדירה לעולם העיצוב והאסתטיקה.
+                מעצבת פנים והום סטיילינג במגזר הפרטי והעסקי. בעלת ניסיון של כ-8
+                שנים בתחום עם תשוקה אדירה לעולם העיצוב והאסתטיקה.
               </p>
               <p className="lead">
-                הקו המנחה אותי הוא עיצוב על-זמני תוך שמירה על קווים נקיים, שילוב בין פרקטיות
-                ופונקציונליות וחיבור של חומרים וטקסטורות.
+                הקו המנחה אותי הוא עיצוב על-זמני תוך שמירה על קווים נקיים, שילוב
+                בין פרקטיות ופונקציונליות וחיבור של חומרים וטקסטורות.
               </p>
               <ul className="ticks">
                 {ABOUT_POINTS.map((p) => (
                   <li key={p}>{p}</li>
                 ))}
               </ul>
-              <a className="btn btn-solid" href="#contact">
+              <a className="btn btn-solid" href="#form">
                 בואו נדבר
               </a>
             </div>
@@ -203,20 +259,29 @@ export default function Page() {
               <h2 id="srv-t" className="h-xl">
                 שירותי המשרד
               </h2>
-              <p className="lead">מעטפת מלאה של פתרונות עיצוב המותאמים אישית לצרכים, לתקציב ולחלומות שלכם.</p>
+              <p className="lead">
+                מעטפת מלאה של פתרונות עיצוב המותאמים אישית לצרכים, לתקציב
+                ולחלומות שלכם.
+              </p>
             </div>
             <ul className="srv-grid">
               {SERVICES.map((s, i) => (
                 <li key={s.title} className="srv rv">
                   <div className="srv-img">
-                    <img src={`/img/${s.img}-sm.webp`} alt="" loading="lazy" width={800} height={533} />
+                    <img
+                      src={`/img/${s.img}-sm.webp`}
+                      alt=""
+                      loading="lazy"
+                      width={800}
+                      height={533}
+                    />
                   </div>
                   <span className="srv-n" aria-hidden="true">
                     0{i + 1}
                   </span>
                   <h3>{s.title}</h3>
                   <p>{s.text}</p>
-                  <a href="#contact" className="link">
+                  <a href="#form" className="link">
                     לפרטים נוספים <span aria-hidden="true">←</span>
                   </a>
                 </li>
@@ -246,7 +311,9 @@ export default function Page() {
               <h2 id="rv-t" className="h-xl">
                 הסיפורים מאחורי העיצוב
               </h2>
-              <p className="lead">לקוחות ממליצים, במילים שלהם. לחצו על סרטון כדי לצפות עם קול.</p>
+              <p className="lead">
+                לקוחות ממליצים, במילים שלהם. לחצו על סרטון כדי לצפות עם קול.
+              </p>
             </div>
             <VideoGrid items={VIDEO_REVIEWS} />
           </div>
@@ -261,7 +328,8 @@ export default function Page() {
                 פרויקטים נבחרים
               </h2>
               <p className="lead">
-                הצצה לחלק מהחללים שעיצבנו לאחרונה, כל אחד מהם מספר סיפור אחר ומותאם אישית ללקוח.
+                הצצה לחלק מהחללים שעיצבנו לאחרונה, כל אחד מהם מספר סיפור אחר
+                ומותאם אישית ללקוח.
               </p>
             </div>
             <Projects />
@@ -275,7 +343,14 @@ export default function Page() {
               <div className={`strip${r ? " strip-2" : ""}`}>
                 {[...row, ...row].map((n, i) => (
                   <figure key={i}>
-                    <img src={`/img/${n}.webp`} alt="" loading="lazy" decoding="async" width={400} height={300} />
+                    <img
+                      src={`/img/${n}.webp`}
+                      alt=""
+                      loading="lazy"
+                      decoding="async"
+                      width={400}
+                      height={300}
+                    />
                   </figure>
                 ))}
               </div>
@@ -308,7 +383,9 @@ export default function Page() {
               <h2 id="faq-t" className="h-xl">
                 כל מה שרציתם לדעת
               </h2>
-              <p className="lead">ריכזתי עבורכם את השאלות הנפוצות ביותר לגבי תהליך העבודה יחד.</p>
+              <p className="lead">
+                ריכזתי עבורכם את השאלות הנפוצות ביותר לגבי תהליך העבודה יחד.
+              </p>
             </div>
             <div className="faq-list rv">
               {FAQ.map((f, i) => (
@@ -333,8 +410,22 @@ export default function Page() {
 
       <footer className="ftr">
         <div className="wrap ftr-in">
-          <p>© 2026 לירון חן סטודיו לעיצוב פנים. כל הזכויות שמורות.</p>
           <FooterLinks />
+          <div className="ftr-bottom">
+            <p>© 2026 לירון חן סטודיו לעיצוב פנים. כל הזכויות שמורות.</p>
+            <p className="f-credit">
+              דף זה פותח ע״י{" "}
+              <a
+                href="https://www.instagram.com/sabatier_group_ai_marketing/"
+                target="_blank"
+                rel="noopener noreferrer"
+                lang="en"
+                dir="ltr"
+              >
+                Sabatier Group
+              </a>
+            </p>
+          </div>
         </div>
       </footer>
 
@@ -343,6 +434,7 @@ export default function Page() {
       <Parallax />
       <CookieBanner />
       <A11yWidget />
+      <WaModal />
     </>
   );
 }

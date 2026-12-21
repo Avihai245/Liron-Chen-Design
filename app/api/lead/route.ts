@@ -16,10 +16,11 @@ export async function POST(req: Request) {
   const name = clean(b.name, 120);
   const phone = clean(b.phone, 30);
   const email = clean(b.email, 160);
+  const viaWa = b.form === "whatsapp";
   if (
     !name ||
     phone.replace(/\D/g, "").length < 9 ||
-    !/^\S+@\S+\.\S+$/.test(email) ||
+    (!viaWa && !/^\S+@\S+\.\S+$/.test(email)) ||
     b.consent !== "yes"
   ) {
     return NextResponse.json({ ok: false, error: "invalid" }, { status: 400 });
@@ -27,7 +28,11 @@ export async function POST(req: Request) {
   const [firstName, ...rest] = name.split(/\s+/);
   const payload = {
     source: "דף נחיתה לירון חן",
-    form: b.form === "contact-bottom" ? "טופס תחתון" : "טופס עליון",
+    form: viaWa
+      ? "וואטסאפ"
+      : b.form === "contact-bottom"
+        ? "טופס תחתון"
+        : "טופס עליון",
     full_name: name,
     first_name: firstName,
     last_name: rest.join(" "),

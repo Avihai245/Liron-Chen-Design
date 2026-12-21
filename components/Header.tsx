@@ -45,7 +45,12 @@ export default function Header() {
     <>
       <header className={`hdr${solid || open ? " solid" : ""}`}>
         <div className="wrap hdr-in">
-          <a href="#top" className="logo" aria-label="לירון חן, עיצוב פנים. חזרה לראש הדף" onClick={go}>
+          <a
+            href="#top"
+            className="logo"
+            aria-label="לירון חן, עיצוב פנים. חזרה לראש הדף"
+            onClick={go}
+          >
             <img src="/img/lwb.png" alt="" width={150} height={88} />
           </a>
           <nav className="nav" aria-label="ניווט בדף">
@@ -63,7 +68,7 @@ export default function Header() {
             <a className="btn btn-ghost btn-sm hide-sm" href={SITE.phoneHref}>
               <IconPhone size={16} /> <span dir="ltr">{SITE.phone}</span>
             </a>
-            <a className="btn btn-solid btn-sm" href="#contact" onClick={go}>
+            <a className="btn btn-solid btn-sm" href="#form" onClick={go}>
               קבעו פגישה
             </a>
             <button
@@ -80,17 +85,36 @@ export default function Header() {
           </div>
         </div>
       </header>
-      <div id="drawer" className={`drawer${open ? " open" : ""}`} aria-hidden={!open}>
+      <div
+        id="drawer"
+        className={`drawer${open ? " open" : ""}`}
+        aria-hidden={!open}
+      >
         {NAV.map((n) => (
-          <a key={n.href} className="dl" href={n.href} tabIndex={open ? 0 : -1} onClick={go}>
+          <a
+            key={n.href}
+            className="dl"
+            href={n.href}
+            tabIndex={open ? 0 : -1}
+            onClick={go}
+          >
             {n.label}
           </a>
         ))}
         <div className="drawer-cta">
-          <a className="btn btn-solid" href="#contact" tabIndex={open ? 0 : -1} onClick={go}>
+          <a
+            className="btn btn-solid"
+            href="#form"
+            tabIndex={open ? 0 : -1}
+            onClick={go}
+          >
             לקביעת פגישת ייעוץ
           </a>
-          <a className="btn btn-ghost" href={SITE.phoneHref} tabIndex={open ? 0 : -1}>
+          <a
+            className="btn btn-ghost"
+            href={SITE.phoneHref}
+            tabIndex={open ? 0 : -1}
+          >
             <IconPhone size={17} /> <span dir="ltr">{SITE.phone}</span>
           </a>
         </div>

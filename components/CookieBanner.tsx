@@ -48,11 +48,14 @@ export default function CookieBanner() {
           href="#privacy"
           onClick={(e) => {
             e.preventDefault();
-            window.dispatchEvent(new CustomEvent("open-legal", { detail: "privacy" }));
+            window.dispatchEvent(
+              new CustomEvent("open-legal", { detail: "privacy" }),
+            );
           }}
         >
           מדיניות הפרטיות
-        </a>.
+        </a>
+        .
       </p>
       <div className="row">
         <button

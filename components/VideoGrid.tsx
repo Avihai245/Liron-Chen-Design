@@ -5,13 +5,22 @@ import { IconPlay } from "./Icons";
 type V = { src: string; poster: string; label: string };
 
 /** A fixed grid of vertical videos. Muted previews play in view; a tap opens the full video with sound. */
-export default function VideoGrid({ items, two = false }: { items: V[]; two?: boolean }) {
+export default function VideoGrid({
+  items,
+  two = false,
+}: {
+  items: V[];
+  two?: boolean;
+}) {
   const grid = useRef<HTMLUListElement>(null);
   const [open, setOpen] = useState<V | null>(null);
 
   useEffect(() => {
-    const vids = grid.current?.querySelectorAll<HTMLVideoElement>("video") ?? [];
-    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const vids =
+      grid.current?.querySelectorAll<HTMLVideoElement>("video") ?? [];
+    const reduce = window.matchMedia(
+      "(prefers-reduced-motion: reduce)",
+    ).matches;
     const io = new IntersectionObserver(
       (es) =>
         es.forEach((e) => {
@@ -42,8 +51,20 @@ export default function VideoGrid({ items, two = false }: { items: V[]; two?: bo
       <ul ref={grid} className={`vgrid${two ? " two" : ""}`}>
         {items.map((it) => (
           <li key={it.src} className="rv">
-            <button className="vcard" onClick={() => setOpen(it)} aria-label={`צפייה עם קול: ${it.label}`}>
-              <video data-src={it.src} data-poster={it.poster} muted loop playsInline preload="none" aria-hidden="true" />
+            <button
+              className="vcard"
+              onClick={() => setOpen(it)}
+              aria-label={`צפייה עם קול: ${it.label}`}
+            >
+              <video
+                data-src={it.src}
+                data-poster={it.poster}
+                muted
+                loop
+                playsInline
+                preload="none"
+                aria-hidden="true"
+              />
               <span className="vov">
                 <span className="vplay-ic">
                   <IconPlay size={22} />
@@ -55,9 +76,26 @@ export default function VideoGrid({ items, two = false }: { items: V[]; two?: bo
         ))}
       </ul>
       {open && (
-        <div className="vmodal" role="dialog" aria-modal="true" aria-label={open.label} onClick={() => setOpen(null)}>
-          <video src={open.src} poster={open.poster} controls autoPlay playsInline onClick={(e) => e.stopPropagation()} />
-          <button className="lb-x" aria-label="סגירה" onClick={() => setOpen(null)}>
+        <div
+          className="vmodal"
+          role="dialog"
+          aria-modal="true"
+          aria-label={open.label}
+          onClick={() => setOpen(null)}
+        >
+          <video
+            src={open.src}
+            poster={open.poster}
+            controls
+            autoPlay
+            playsInline
+            onClick={(e) => e.stopPropagation()}
+          />
+          <button
+            className="lb-x"
+            aria-label="סגירה"
+            onClick={() => setOpen(null)}
+          >
             ×
           </button>
         </div>

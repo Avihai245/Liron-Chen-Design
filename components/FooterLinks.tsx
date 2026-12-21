@@ -18,7 +18,10 @@ export default function FooterLinks() {
       <a href="#accessibility" onClick={open("accessibility")}>
         הצהרת נגישות
       </a>
-      <button type="button" onClick={() => window.dispatchEvent(new Event("open-cookies"))}>
+      <button
+        type="button"
+        onClick={() => window.dispatchEvent(new Event("open-cookies"))}
+      >
         הגדרות עוגיות
       </button>
       <a href={SITE.phoneHref}>

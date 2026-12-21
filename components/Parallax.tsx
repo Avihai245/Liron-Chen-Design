@@ -8,7 +8,10 @@ export default function Parallax() {
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     let ctx: { revert: () => void } | undefined;
     whenIdle(async () => {
-      const [{ gsap }, { ScrollTrigger }] = await Promise.all([import("gsap"), import("gsap/ScrollTrigger")]);
+      const [{ gsap }, { ScrollTrigger }] = await Promise.all([
+        import("gsap"),
+        import("gsap/ScrollTrigger"),
+      ]);
       gsap.registerPlugin(ScrollTrigger);
       ctx = gsap.context(() => {
         gsap.utils.toArray<HTMLElement>("[data-parallax]").forEach((el) => {
@@ -19,7 +22,12 @@ export default function Parallax() {
             {
               yPercent: amt,
               ease: "none",
-              scrollTrigger: { trigger: el.parentElement, start: "top bottom", end: "bottom top", scrub: true },
+              scrollTrigger: {
+                trigger: el.parentElement,
+                start: "top bottom",
+                end: "bottom top",
+                scrub: true,
+              },
             },
           );
         });

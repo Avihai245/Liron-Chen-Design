@@ -26,7 +26,10 @@ export default function ProcessStory() {
     }
     let ctx: { revert: () => void } | undefined;
     whenIdle(async () => {
-      const [{ gsap }, { ScrollTrigger }] = await Promise.all([import("gsap"), import("gsap/ScrollTrigger")]);
+      const [{ gsap }, { ScrollTrigger }] = await Promise.all([
+        import("gsap"),
+        import("gsap/ScrollTrigger"),
+      ]);
       gsap.registerPlugin(ScrollTrigger);
       ScrollTrigger.config({ ignoreMobileResize: true });
       ctx = gsap.context(() => {
@@ -52,7 +55,12 @@ export default function ProcessStory() {
           if (i < n - 1) {
             tl.to(slides[i + 1], { opacity: 1, duration: 0.25 }, i + 0.8);
             tl.to(texts[i], { opacity: 0, y: -24, duration: 0.18 }, i + 0.78);
-            tl.fromTo(texts[i + 1], { opacity: 0, y: 24 }, { opacity: 1, y: 0, duration: 0.2 }, i + 0.92);
+            tl.fromTo(
+              texts[i + 1],
+              { opacity: 0, y: 24 },
+              { opacity: 1, y: 0, duration: 0.2 },
+              i + 0.92,
+            );
           }
         }
       }, root);
@@ -62,12 +70,22 @@ export default function ProcessStory() {
   }, []);
 
   return (
-    <section ref={root} id="process" className={`story${isStatic ? " static" : ""}`} aria-labelledby="pr-t">
+    <section
+      ref={root}
+      id="process"
+      className={`story${isStatic ? " static" : ""}`}
+      aria-labelledby="pr-t"
+    >
       <div className="wrap story-pin">
         <div className="story-media" aria-hidden={isStatic}>
           {IMGS.map((im, i) => (
             <div className="slide" key={im.src}>
-              <img src={im.src} alt={i === 0 ? im.alt : ""} loading="lazy" decoding="async" />
+              <img
+                src={im.src}
+                alt={i === 0 ? im.alt : ""}
+                loading="lazy"
+                decoding="async"
+              />
             </div>
           ))}
         </div>
@@ -78,7 +96,11 @@ export default function ProcessStory() {
           </div>
           <div className="story-text">
             {PROCESS.map((s, i) => (
-              <div className="story-step" key={s.title} aria-hidden={isStatic ? undefined : i > 0}>
+              <div
+                className="story-step"
+                key={s.title}
+                aria-hidden={isStatic ? undefined : i > 0}
+              >
                 <span className="story-num">0{i + 1}</span>
                 <h3>{s.title}</h3>
                 <p>{s.text}</p>

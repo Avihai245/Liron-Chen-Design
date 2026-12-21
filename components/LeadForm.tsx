@@ -11,12 +11,20 @@ export default function LeadForm({ id, cta = "דברו איתי", title, sub }: 
   async function submit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
     const f = e.currentTarget;
-    const data = Object.fromEntries(new FormData(f).entries()) as Record<string, string>;
+    const data = Object.fromEntries(new FormData(f).entries()) as Record<
+      string,
+      string
+    >;
     const mark = (name: string) => {
-      const el = name === "projectType" ? f.querySelector(".types") : f.elements.namedItem(name);
+      const el =
+        name === "projectType"
+          ? f.querySelector(".types")
+          : f.elements.namedItem(name);
       if (el instanceof HTMLElement) el.setAttribute("aria-invalid", "true");
     };
-    f.querySelectorAll("[aria-invalid]").forEach((x) => x.removeAttribute("aria-invalid"));
+    f.querySelectorAll("[aria-invalid]").forEach((x) =>
+      x.removeAttribute("aria-invalid"),
+    );
     const phone = (data.phone || "").replace(/[^\d+]/g, "");
     if (!data.name?.trim()) {
       mark("name");
@@ -68,7 +76,10 @@ export default function LeadForm({ id, cta = "דברו איתי", title, sub }: 
     <form className="form-card" onSubmit={submit} noValidate>
       {title && (
         <div className="form-head">
-          <h3>{title}</h3>
+          <span className="lt-orn" aria-hidden="true">
+            <i />
+          </span>
+          <h3 className="lt">{title}</h3>
           {sub && <p>{sub}</p>}
         </div>
       )}
@@ -102,7 +113,12 @@ export default function LeadForm({ id, cta = "דברו איתי", title, sub }: 
         </div>
         <div className="field">
           <label htmlFor={f("city")}>מיקום הפרויקט (עיר) *</label>
-          <input id={f("city")} name="city" autoComplete="address-level2" required />
+          <input
+            id={f("city")}
+            name="city"
+            autoComplete="address-level2"
+            required
+          />
         </div>
         <fieldset className="field full types">
           <legend>סוג הפרויקט *</legend>
@@ -123,7 +139,9 @@ export default function LeadForm({ id, cta = "דברו איתי", title, sub }: 
               href="#privacy"
               onClick={(e) => {
                 e.preventDefault();
-                window.dispatchEvent(new CustomEvent("open-legal", { detail: "privacy" }));
+                window.dispatchEvent(
+                  new CustomEvent("open-legal", { detail: "privacy" }),
+                );
               }}
             >
               מדיניות הפרטיות
@@ -132,10 +150,19 @@ export default function LeadForm({ id, cta = "דברו איתי", title, sub }: 
           </span>
         </label>
         <div className="full form-foot">
-          <button className="btn btn-gold" type="submit" disabled={state === "sending"}>
-            {state === "sending" ? "שולח..." : cta} <span aria-hidden="true">←</span>
+          <button
+            className="btn btn-gold"
+            type="submit"
+            disabled={state === "sending"}
+          >
+            {state === "sending" ? "שולח..." : cta}{" "}
+            <span aria-hidden="true">←</span>
           </button>
-          <p className={`form-msg${err ? " err" : ""}`} role="alert" aria-live="polite">
+          <p
+            className={`form-msg${err ? " err" : ""}`}
+            role="alert"
+            aria-live="polite"
+          >
             {err}
           </p>
         </div>

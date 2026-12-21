@@ -31,7 +31,11 @@ export default function Projects() {
     <>
       <div className="filters" role="group" aria-label="סינון פרויקטים">
         {FILTERS.map((x) => (
-          <button key={x.id} aria-pressed={f === x.id} onClick={() => setF(x.id)}>
+          <button
+            key={x.id}
+            aria-pressed={f === x.id}
+            onClick={() => setF(x.id)}
+          >
             {x.label}
           </button>
         ))}
@@ -39,7 +43,11 @@ export default function Projects() {
       <ul className="proj-grid">
         {list.map((p) => (
           <li key={p.id} className="proj rv">
-            <button className="proj-btn" onClick={() => setOpen(p)} aria-label={`הגדלת תמונה: ${p.title}`}>
+            <button
+              className="proj-btn"
+              onClick={() => setOpen(p)}
+              aria-label={`הגדלת תמונה: ${p.title}`}
+            >
               <img
                 src={`/img/${p.img}-sm.webp`}
                 srcSet={`/img/${p.img}-sm.webp 800w, /img/${p.img}.webp 1600w`}
@@ -49,7 +57,9 @@ export default function Projects() {
                 decoding="async"
               />
               <span className="proj-cap">
-                <span className="tag">{p.cat === "home" ? "מגורים" : "מסחרי"}</span>
+                <span className="tag">
+                  {p.cat === "home" ? "מגורים" : "מסחרי"}
+                </span>
                 <strong>{p.title}</strong>
                 <span className="meta">
                   <span>{p.size}</span>
@@ -63,7 +73,13 @@ export default function Projects() {
         ))}
       </ul>
       {open && (
-        <div className="lb" role="dialog" aria-modal="true" aria-label={open.title} onClick={() => setOpen(null)}>
+        <div
+          className="lb"
+          role="dialog"
+          aria-modal="true"
+          aria-label={open.title}
+          onClick={() => setOpen(null)}
+        >
           <figure onClick={(e) => e.stopPropagation()}>
             <img src={`/img/${open.img}.webp`} alt={open.title} />
             <figcaption>
@@ -74,7 +90,11 @@ export default function Projects() {
               <q>{open.quote}</q>
             </figcaption>
           </figure>
-          <button className="lb-x" aria-label="סגירה" onClick={() => setOpen(null)}>
+          <button
+            className="lb-x"
+            aria-label="סגירה"
+            onClick={() => setOpen(null)}
+          >
             ×
           </button>
         </div>

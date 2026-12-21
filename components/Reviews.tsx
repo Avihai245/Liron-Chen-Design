@@ -14,7 +14,12 @@ export default function Reviews() {
   };
   return (
     <div className="revs">
-      <ul className="rev-track" ref={track} tabIndex={0} aria-label="המלצות לקוחות">
+      <ul
+        className="rev-track"
+        ref={track}
+        tabIndex={0}
+        aria-label="המלצות לקוחות"
+      >
         {REVIEWS.map((r) => (
           <li key={r.name} className="rev">
             <span className="rev-mark" aria-hidden="true">

@@ -154,7 +154,9 @@ export default function A11yWidget() {
               href="#accessibility"
               onClick={() => {
                 setOpen(false);
-                window.dispatchEvent(new CustomEvent("open-legal", { detail: "accessibility" }));
+                window.dispatchEvent(
+                  new CustomEvent("open-legal", { detail: "accessibility" }),
+                );
               }}
             >
               הצהרת נגישות
