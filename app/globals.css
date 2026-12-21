@@ -2806,3 +2806,28 @@ html.a11y-still .rv,
     width: 26px;
   }
 }
+
+/* ===== Light sections (test): the sections that were dark brown are now white ===== */
+.alt,
+.manifesto {
+  --bg-2: #faf8f4;
+  --bg-3: #f1ebe2;
+  --cream: #1c1915;
+  --text: #2b2723;
+  --muted: #5d554c;
+  --gold: #8a693a;
+  --gold-l: #8a693a;
+  --gold-xl: #8a693a;
+  --line: rgba(28, 25, 21, 0.12);
+  --line-2: rgba(28, 25, 21, 0.24);
+  background: var(--bg-2);
+  color: var(--text);
+}
+.alt .btn-solid {
+  background: #1c1915;
+  color: #fff;
+}
+.alt .btn-solid:hover {
+  background: #8a693a;
+  color: #fff;
+}
