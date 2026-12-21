@@ -1,6 +1,7 @@
 "use client";
 import { useEffect, useRef, useState } from "react";
 import { PROJECT_TYPES } from "@/lib/site";
+import { goThanks } from "@/lib/track";
 import { IconWhatsapp } from "./Icons";
 
 const WA_NUMBER = "972545666076";
@@ -100,6 +101,7 @@ export default function WaModal() {
       keepalive: true,
     }).catch(() => {});
     setOpen(false);
+    goThanks("whatsapp");
   }
 
   return (

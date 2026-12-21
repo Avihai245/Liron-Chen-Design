@@ -7,6 +7,8 @@ import "@fontsource/frank-ruhl-libre/latin-500.css";
 import "@fontsource/cormorant-garamond/latin-500-italic.css";
 import "./globals.css";
 import { SITE } from "@/lib/site";
+import Tracking from "@/components/Tracking";
+import { GTM_ID } from "@/lib/track";
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE.url),
@@ -47,6 +49,16 @@ export default function RootLayout({
   return (
     <html lang="he" dir="rtl">
       <body>
+        <noscript>
+          <iframe
+            src={`https://www.googletagmanager.com/ns.html?id=${GTM_ID}`}
+            height="0"
+            width="0"
+            style={{ display: "none", visibility: "hidden" }}
+            title="Google Tag Manager"
+          />
+        </noscript>
+        <Tracking />
         <a className="skip" href="#main">
           דלג לתוכן
         </a>

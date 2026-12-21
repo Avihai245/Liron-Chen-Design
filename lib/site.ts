@@ -7,7 +7,9 @@ export const SITE = {
   mobile: "054-5666076",
   whatsappHref:
     "https://wa.me/972545666076?text=" +
-    encodeURIComponent("היי לירון, הגעתי מדף הנחיתה ואשמח לשמוע פרטים על עיצוב פנים"),
+    encodeURIComponent(
+      "היי לירון, הגעתי מדף הנחיתה ואשמח לשמוע פרטים על עיצוב פנים",
+    ),
   email: "liron.semo@gmail.com",
 };
 
@@ -176,14 +178,34 @@ export const PROJECTS: Project[] = [
 ];
 
 export const VIDEO_REVIEWS = [
-  { src: "/videos/review-1.mp4", poster: "/videos/review-1.jpg", label: "ענבר מספרת על המטבח" },
-  { src: "/videos/review-2.mp4", poster: "/videos/review-2.jpg", label: "המלצת לקוחה" },
-  { src: "/videos/review-3.mp4", poster: "/videos/review-3.jpg", label: "ענבר ממליצה" },
+  {
+    src: "/videos/review-1.mp4",
+    poster: "/videos/review-1.jpg",
+    label: "ענבר מספרת על המטבח",
+  },
+  {
+    src: "/videos/review-2.mp4",
+    poster: "/videos/review-2.jpg",
+    label: "המלצת לקוחה",
+  },
+  {
+    src: "/videos/review-3.mp4",
+    poster: "/videos/review-3.jpg",
+    label: "ענבר ממליצה",
+  },
 ];
 
 export const TOURS = [
-  { src: "/videos/tour-lobby.mp4", poster: "/videos/tour-lobby.jpg", label: "סיור בלובי מגורים" },
-  { src: "/videos/tour-pt.mp4", poster: "/videos/tour-pt.jpg", label: "סיור בדירה בפתח תקווה" },
+  {
+    src: "/videos/tour-lobby.mp4",
+    poster: "/videos/tour-lobby.jpg",
+    label: "סיור בלובי מגורים",
+  },
+  {
+    src: "/videos/tour-pt.mp4",
+    poster: "/videos/tour-pt.jpg",
+    label: "סיור בדירה בפתח תקווה",
+  },
 ];
 
 export const REVIEWS = [

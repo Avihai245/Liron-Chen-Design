@@ -15,7 +15,7 @@ type LenisLike = {
 };
 
 /** Reveal-on-scroll, smooth scroll with anchor links, and the mobile action bar. */
-export default function Effects() {
+export default function Effects({ bar = true }: { bar?: boolean }) {
   useEffect(() => {
     const reduce = window.matchMedia(
       "(prefers-reduced-motion: reduce)",
@@ -139,6 +139,7 @@ export default function Effects() {
     return () => window.removeEventListener("scroll", on);
   }, []);
 
+  if (!bar) return null;
   return (
     <>
       <div className="fab">

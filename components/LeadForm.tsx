@@ -1,6 +1,7 @@
 "use client";
 import { useState } from "react";
 import { PROJECT_TYPES } from "@/lib/site";
+import { goThanks } from "@/lib/track";
 
 type Props = { id: string; cta?: string; title?: string; sub?: string };
 
@@ -53,6 +54,7 @@ export default function LeadForm({ id, cta = "דברו איתי", title, sub }: 
       });
       if (!r.ok) throw new Error();
       setState("done");
+      goThanks(id === "contact-bottom" ? "bottom_form" : "top_form");
     } catch {
       setState("idle");
       setErr("משהו השתבש בשליחה. אפשר לנסות שוב או להתקשר.");
