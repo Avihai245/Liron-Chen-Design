@@ -1,6 +1,7 @@
 "use client";
 import { useEffect, useRef, useState } from "react";
 import { IconPause, IconPlay } from "./Icons";
+import { whenIdle } from "@/lib/idle";
 
 export default function HeroVideo() {
   const d = useRef<HTMLVideoElement>(null);
@@ -23,14 +24,18 @@ export default function HeroVideo() {
       setPaused(true);
       return;
     }
+    // Only the video for this screen is downloaded, and only after the page has loaded:
+    // the poster shows first, so the video never delays the first paint.
     const src = mobile ? "/videos/hero-mobile.mp4" : "/videos/hero-desktop.mp4";
-    if (!v.currentSrc) {
-      v.src = src;
-      v.load();
-    }
     const tryPlay = () => v.play().catch(() => {});
-    tryPlay();
-    v.addEventListener("loadeddata", tryPlay, { once: true });
+    whenIdle(() => {
+      if (!v.currentSrc) {
+        v.src = src;
+        v.load();
+      }
+      v.addEventListener("loadeddata", tryPlay, { once: true });
+      tryPlay();
+    });
     // Low power mode blocks autoplay until the first touch or scroll.
     const kick = () => {
       if (v.paused) tryPlay();
@@ -59,33 +64,19 @@ export default function HeroVideo() {
         <video
           ref={d}
           className="d"
-          autoPlay
           muted
           loop
           playsInline
-          preload="metadata"
-        >
-          <source
-            src="/videos/hero-desktop.mp4"
-            type="video/mp4"
-            media="(min-width: 761px)"
-          />
-        </video>
+          preload="none"
+        ></video>
         <video
           ref={m}
           className="m"
-          autoPlay
           muted
           loop
           playsInline
-          preload="metadata"
-        >
-          <source
-            src="/videos/hero-mobile.mp4"
-            type="video/mp4"
-            media="(max-width: 760px)"
-          />
-        </video>
+          preload="none"
+        ></video>
       </div>
       <button
         className="hero-pause"

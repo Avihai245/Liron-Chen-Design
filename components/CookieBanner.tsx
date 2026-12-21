@@ -41,9 +41,13 @@ export default function CookieBanner() {
       aria-labelledby="ck-t"
     >
       <h2 id="ck-t">האתר משתמש בעוגיות</h2>
+      {/* Two short paragraphs: one long block would become the page's largest text (LCP) on phones. */}
       <p>
         אנחנו משתמשים בעוגיות הכרחיות לתפעול האתר, ובאישורך גם בעוגיות סטטיסטיקה
-        ושיווק לשיפור החוויה. אפשר לשנות את הבחירה בכל עת בתחתית הדף. לפרטים:{" "}
+        ושיווק לשיפור החוויה.
+      </p>
+      <p>
+        אפשר לשנות את הבחירה בכל עת בתחתית הדף. לפרטים:{" "}
         <a
           href="#privacy"
           onClick={(e) => {

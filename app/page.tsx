@@ -201,7 +201,7 @@ export default function Page() {
                   className="main"
                   data-parallax="5"
                   src="/img/about-2-sm.webp"
-                  srcSet="/img/about-2-sm.webp 800w, /img/about-2.webp 1600w"
+                  srcSet="/img/about-2-600.webp 600w, /img/about-2-sm.webp 800w"
                   sizes="(max-width: 860px) 92vw, 42vw"
                   alt="לירון חן, מעצבת פנים, יושבת על כורסה בחלל שעיצבה"
                   loading="lazy"
