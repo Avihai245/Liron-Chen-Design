@@ -35,7 +35,6 @@ export async function POST(req: Request) {
     email,
     project_type: clean(b.projectType, 40),
     project_city: clean(b.city, 80),
-    budget: clean(b.budget, 60),
     privacy_consent: true,
     submitted_at: new Date().toISOString(),
   };

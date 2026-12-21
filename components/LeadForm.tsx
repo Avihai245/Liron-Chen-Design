@@ -109,10 +109,6 @@ export default function LeadForm({ id, cta = "דברו איתי" }: Props) {
             ))}
           </div>
         </fieldset>
-        <div className="field full">
-          <label htmlFor={f("budget")}>תקציב הפרויקט (אופציונלי)</label>
-          <input id={f("budget")} name="budget" inputMode="text" placeholder="לדוגמה: 150,000 ₪" />
-        </div>
         <label className="check full">
           <input type="checkbox" name="consent" value="yes" required />
           <span>
