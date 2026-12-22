@@ -2,8 +2,10 @@ export const SITE = {
   name: "לירון חן",
   studio: "לירון חן סטודיו לעיצוב פנים",
   url: "https://lp.llironchendesign.com",
-  phone: "054-5666076",
-  phoneHref: "tel:0545666076",
+  /* Call tracking number for the campaign: calls are forwarded to Liron. Keep it. */
+  phone: "077-2319331",
+  phoneHref: "tel:0772319331",
+  mobile: "054-5666076",
   whatsappHref:
     "https://wa.me/972545666076?text=" +
     encodeURIComponent(

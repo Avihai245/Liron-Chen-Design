@@ -183,8 +183,8 @@ function Terms() {
       <p>
         לכל שאלה או בקשה ניתן לפנות במייל{" "}
         <a href={`mailto:${SITE.email}`}>{SITE.email}</a> או בטלפון{" "}
-        <a href={SITE.phoneHref} dir="ltr">
-          {SITE.phone}
+        <a href="tel:0545666076" dir="ltr">
+          {SITE.mobile}
         </a>
         .
       </p>

@@ -31,7 +31,7 @@ const jsonLd = {
   "@context": "https://schema.org",
   "@type": "InteriorDesigner",
   name: "לירון חן סטודיו לעיצוב פנים",
-  telephone: "+972-54-5666076",
+  telephone: "+972-77-2319331",
   email: SITE.email,
   url: SITE.url,
   image: SITE.url + "/img/og-1.jpg",
