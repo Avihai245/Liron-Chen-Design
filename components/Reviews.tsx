@@ -44,9 +44,6 @@ export default function Reviews() {
       >
         {REVIEWS.map((r, i) => (
           <li key={r.name} className={`rev${open[i] ? " open" : ""}`}>
-            <span className="rev-mark" aria-hidden="true">
-              ”
-            </span>
             <blockquote>
               <p id={`rev-t-${i}`}>{r.text}</p>
             </blockquote>
@@ -64,13 +61,8 @@ export default function Reviews() {
               <span className="rev-more-space" aria-hidden="true" />
             )}
             <footer>
-              <span className="av" aria-hidden="true">
-                {r.name.charAt(0)}
-              </span>
-              <span>
-                <strong>{r.name}</strong>
-                <small>{r.place}</small>
-              </span>
+              <strong>{r.name}</strong>
+              <small>{r.place}</small>
             </footer>
           </li>
         ))}

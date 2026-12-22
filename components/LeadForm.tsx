@@ -65,7 +65,7 @@ export default function LeadForm({ id, cta = "דברו איתי", title, sub }: 
     return (
       <div className="form-card form-done" role="status">
         <h3>תודה, הפרטים התקבלו!</h3>
-        <p>נחזור אליכם בהקדם לשיחת ייעוץ קצרה.</p>
+        <p>אחזור אליכם לשיחת ייעוץ קצרה.</p>
       </div>
     );
 
@@ -74,10 +74,7 @@ export default function LeadForm({ id, cta = "דברו איתי", title, sub }: 
     <form className="form-card" onSubmit={submit} noValidate>
       {title && (
         <div className="form-head">
-          <span className="lt-orn" aria-hidden="true">
-            <i />
-          </span>
-          <h3 className="lt">{title}</h3>
+          <h3>{title}</h3>
           {sub && <p>{sub}</p>}
         </div>
       )}
@@ -138,7 +135,7 @@ export default function LeadForm({ id, cta = "דברו איתי", title, sub }: 
         </label>
         <div className="full form-foot">
           <button
-            className="btn btn-gold"
+            className="btn btn-solid btn-send"
             type="submit"
             disabled={state === "sending"}
           >
@@ -154,7 +151,7 @@ export default function LeadForm({ id, cta = "דברו איתי", title, sub }: 
           </p>
         </div>
         <p className="full secure">
-          הנתונים שלכם מאובטחים ולא יועברו לצד שלישי.
+          הפרטים ישמשו ליצירת קשר, כמפורט במדיניות הפרטיות.
         </p>
       </div>
     </form>

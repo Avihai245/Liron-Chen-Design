@@ -51,7 +51,7 @@ export default function Header() {
             aria-label="לירון חן, עיצוב פנים. חזרה לראש הדף"
             onClick={go}
           >
-            <img src="/img/lwb.png" alt="" width={150} height={88} />
+            <img src="/img/lb.png" alt="" width={300} height={476} />
           </a>
           <nav className="nav" aria-label="ניווט בדף">
             {NAV.map((n) => (
@@ -65,7 +65,7 @@ export default function Header() {
             ))}
           </nav>
           <div className="hdr-cta">
-            <a className="btn btn-ghost btn-sm hide-sm" href={SITE.phoneHref}>
+            <a className="btn btn-line btn-sm hide-sm" href={SITE.phoneHref}>
               <IconPhone size={16} /> <span dir="ltr">{SITE.phone}</span>
             </a>
             <a className="btn btn-solid btn-sm" href="#form" onClick={go}>
@@ -111,7 +111,7 @@ export default function Header() {
             לקביעת פגישת ייעוץ
           </a>
           <a
-            className="btn btn-ghost"
+            className="btn btn-line"
             href={SITE.phoneHref}
             tabIndex={open ? 0 : -1}
           >

@@ -25,7 +25,7 @@ export default function HeroVideo() {
     }
     // The inline script below already set the source while the page was still loading;
     // this is the fallback if it did not run.
-    const src = mobile ? "/videos/hero-mobile.mp4" : "/videos/hero-desktop.mp4";
+    const src = mobile ? "/videos/hero-m2.mp4" : "/videos/hero-d2.mp4";
     const tryPlay = () => v.play().catch(() => {});
     if (!v.getAttribute("src")) {
       v.src = src;
@@ -78,7 +78,7 @@ export default function HeroVideo() {
       {/* Starts the right video as soon as the HTML is parsed, without waiting for the page's scripts. */}
       <script
         dangerouslySetInnerHTML={{
-          __html: `(function(){try{if(matchMedia("(prefers-reduced-motion: reduce)").matches)return;var m=matchMedia("(max-width: 760px)").matches;var v=document.querySelector(".hero-media ."+(m?"m":"d"));if(!v)return;v.muted=true;v.setAttribute("muted","");v.setAttribute("playsinline","");v.setAttribute("autoplay","");v.preload="auto";v.src=m?"/videos/hero-mobile.mp4":"/videos/hero-desktop.mp4";var p=v.play();if(p&&p.catch)p.catch(function(){})}catch(e){}})();`,
+          __html: `(function(){try{if(matchMedia("(prefers-reduced-motion: reduce)").matches)return;var m=matchMedia("(max-width: 760px)").matches;var v=document.querySelector(".hero-media ."+(m?"m":"d"));if(!v)return;v.muted=true;v.setAttribute("muted","");v.setAttribute("playsinline","");v.setAttribute("autoplay","");v.preload="auto";v.src=m?"/videos/hero-m2.mp4":"/videos/hero-d2.mp4";var p=v.play();if(p&&p.catch)p.catch(function(){})}catch(e){}})();`,
         }}
       />
       <button

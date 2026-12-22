@@ -2,7 +2,15 @@
 import { useEffect, useRef, useState } from "react";
 
 /** Counts up from 0 when it comes into view (the hero numbers start as the page loads). */
-export default function Counter({ n, suffix }: { n: number; suffix: string }) {
+export default function Counter({
+  n,
+  prefix = "",
+  suffix,
+}: {
+  n: number;
+  prefix?: string;
+  suffix: string;
+}) {
   const el = useRef<HTMLSpanElement>(null);
   const [v, setV] = useState(n);
   useEffect(() => {
@@ -36,9 +44,12 @@ export default function Counter({ n, suffix }: { n: number; suffix: string }) {
     };
   }, [n]);
   return (
-    <span ref={el} dir="ltr">
-      {v}
-      {suffix}
+    <span ref={el}>
+      {prefix && <small>{prefix}</small>}
+      <bdi dir="ltr">
+        {v}
+        {suffix}
+      </bdi>
     </span>
   );
 }

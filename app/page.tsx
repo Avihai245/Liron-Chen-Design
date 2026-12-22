@@ -11,7 +11,7 @@ import CookieBanner from "@/components/CookieBanner";
 import A11yWidget from "@/components/A11yWidget";
 import FooterLinks from "@/components/FooterLinks";
 import Manifesto from "@/components/Manifesto";
-import ProcessStory from "@/components/ProcessStory";
+import Process from "@/components/Process";
 import Parallax from "@/components/Parallax";
 import WaModal from "@/components/WaModal";
 import { IconPhone, IconWhatsapp } from "@/components/Icons";
@@ -21,36 +21,22 @@ import {
   SERVICES,
   SITE,
   STATS,
+  TOP_REVIEW,
   TOURS,
   VIDEO_REVIEWS,
 } from "@/lib/site";
 
-const STRIP_1 = [
-  "g-03",
-  "p-hitower-sm",
-  "g-05",
-  "g-12",
-  "p-modiin-sm",
-  "g-10",
-  "p-lobby-sm",
-  "g-04",
-];
-const STRIP_2 = [
-  "g-08",
-  "p-pt-sm",
-  "g-11",
-  "p-moshav-reno-sm",
-  "g-06",
-  "p-medassis-sm",
-  "g-09",
-  "p-safeshare-sm",
-];
+/* Liron's 32 photos (public/img/u-01..u-32), wide and tall ones alternating. */
+const STRIP_1 = [2, 5, 22, 3, 12, 9, 26, 6, 17, 18, 28, 13, 7, 14, 30, 4];
+const STRIP_2 = [8, 10, 23, 32, 15, 29, 25, 20, 16, 21, 31, 24, 1, 19, 27, 11];
+const photo = (n: number) => `/img/u-${String(n).padStart(2, "0")}.webp`;
+/* Real widths at 520px height, so the strip never shifts while photos load. */
+const TALL = new Set([3, 5, 6, 9, 10, 13, 14, 18, 20, 21, 29, 32]);
 
 const PERKS = [
   "שיחת ייעוץ ראשונית ללא התחייבות",
   "ליווי אישי מהתכנון ועד מסירת המפתח",
   "התאמה לתקציב ופתרונות יצירתיים",
-  "חוזרים אליכם בהקדם",
 ];
 
 function LeadSection({
@@ -70,14 +56,6 @@ function LeadSection({
 }) {
   return (
     <section className="lead-sec" id={id} aria-labelledby={`${formId}-t`}>
-      <img
-        className="lead-bg"
-        src="/img/p-hitower-sm.webp"
-        alt=""
-        aria-hidden="true"
-        loading="lazy"
-        data-parallax="6"
-      />
       <div className="wrap lead-wrap">
         <div className="lead-intro rv">
           <p className="eyebrow">{eyebrow}</p>
@@ -90,21 +68,6 @@ function LeadSection({
               <li key={p}>{p}</li>
             ))}
           </ul>
-          <figure className="mini-rev">
-            <img
-              src="/img/about-2-sm.webp"
-              alt=""
-              aria-hidden="true"
-              loading="lazy"
-            />
-            <figcaption>
-              <span className="stars" aria-label="5 כוכבים">
-                ★★★★★
-              </span>
-              <p>״זכינו בך אכן מעצבת על!!!״</p>
-              <small>רותם וקובי בנגייב, מודיעין</small>
-            </figcaption>
-          </figure>
           <div className="direct">
             <a href={SITE.whatsappHref} target="_blank" rel="noopener">
               <IconWhatsapp size={20} /> וואטסאפ
@@ -122,7 +85,7 @@ function LeadSection({
             id={formId}
             cta={cta}
             title="קביעת פגישת ייעוץ"
-            sub="השאירו פרטים ולירון תחזור אליכם אישית."
+            sub="השאירו פרטים ואחזור אליכם אישית."
           />
         </div>
       </div>
@@ -138,22 +101,21 @@ export default function Page() {
         {/* HERO */}
         <section className="hero" id="top" aria-labelledby="hero-t">
           <HeroVideo />
-          <div className="hero-shade" aria-hidden="true" />
           <div className="wrap hero-in">
-            <p className="eyebrow light">סטודיו לעיצוב פנים והום סטיילינג</p>
+            <p className="eyebrow">סטודיו לעיצוב פנים והום סטיילינג</p>
             <h1 id="hero-t">
-              הופכים חללים
+              הופכת חללים
               <span className="line2">לסיפורים מעוררי השראה</span>
             </h1>
             <p className="hero-sub">
-              עיצוב פנים מוקפד המשלב אסתטיקה, פונקציונליות וסגנון על-זמני המותאם
-              בדיוק עבורכם.
+              עיצוב פנים מוקפד המשלב אסתטיקה, פונקציונליות וסגנון{" "}
+              <span className="nb">על-זמני</span> המותאם בדיוק עבורכם.
             </p>
             <div className="hero-cta">
               <a className="btn btn-solid btn-lg" href="#form">
                 לקביעת פגישת ייעוץ
               </a>
-              <a className="btn btn-ghost btn-lg" href="#projects">
+              <a className="btn btn-line btn-lg" href="#projects">
                 לצפייה בפרויקטים
               </a>
             </div>
@@ -161,39 +123,29 @@ export default function Page() {
               {STATS.map((s) => (
                 <li key={s.label}>
                   <strong>
-                    <Counter n={s.n} suffix={s.suffix} />
+                    <Counter n={s.n} prefix={s.prefix} suffix={s.suffix} />
                   </strong>
                   <span>{s.label}</span>
                 </li>
               ))}
             </ul>
           </div>
-          <a href="#quote" className="scroll-cue" aria-label="גלילה לתוכן">
-            <span />
-          </a>
         </section>
 
         {/* QUOTE */}
         <section className="quote" id="quote" aria-label="המלצה">
           <div className="wrap quote-in rv">
-            <span className="q-mark" aria-hidden="true">
-              ”
-            </span>
             <blockquote>
-              <p>
-                לאורך כל הדרך, היא הפגינה מקצועיות יוצאת דופן, הייתה זמינה תמיד,
-                והצליחה לשלב בין עבודה מהירה ליעילות מרשימה. היא הצליחה לקלוע
-                לטעמנו בצורה מדויקת, תוך הפגנת סבלנות, חיוך ויחס אישי וחם.
-              </p>
+              <p>{TOP_REVIEW.text}</p>
               <footer>
-                משה ועדית פורטל <span>· שוהם</span>
+                {TOP_REVIEW.name} <span>· {TOP_REVIEW.place}</span>
               </footer>
             </blockquote>
           </div>
         </section>
 
         {/* ABOUT */}
-        <section className="sec alt about" id="about" aria-labelledby="about-t">
+        <section className="sec about" id="about" aria-labelledby="about-t">
           <div className="wrap about-in">
             <figure className="about-img rv">
               <div className="about-frame">
@@ -209,15 +161,6 @@ export default function Page() {
                   height={1000}
                 />
               </div>
-              <img
-                className="about-logo"
-                src="/img/lw.png"
-                alt=""
-                aria-hidden="true"
-                loading="lazy"
-                width={116}
-                height={143}
-              />
             </figure>
             <div className="about-txt rv">
               <p className="eyebrow">אודות</p>
@@ -225,12 +168,13 @@ export default function Page() {
                 נעים להכיר, לירון חן
               </h2>
               <p className="lead">
-                מעצבת פנים והום סטיילינג במגזר הפרטי והעסקי. בעלת ניסיון של כ-8
-                שנים בתחום עם תשוקה אדירה לעולם העיצוב והאסתטיקה.
+                מעצבת פנים והום סטיילינג במגזר הפרטי. בעלת ניסיון של מעל 8 שנים
+                בתחום, עם תשוקה אדירה לעולם העיצוב והאסתטיקה.
               </p>
               <p className="lead">
-                הקו המנחה אותי הוא עיצוב על-זמני תוך שמירה על קווים נקיים, שילוב
-                בין פרקטיות ופונקציונליות וחיבור של חומרים וטקסטורות.
+                הקו המנחה אותי הוא עיצוב <span className="nb">על-זמני</span> תוך
+                שמירה על קווים נקיים, שילוב בין פרקטיות ופונקציונליות וחיבור של
+                חומרים וטקסטורות.
               </p>
               <ul className="ticks">
                 {ABOUT_POINTS.map((p) => (
@@ -257,7 +201,7 @@ export default function Page() {
             <div className="sec-head rv">
               <p className="eyebrow">תחומי התמחות</p>
               <h2 id="srv-t" className="h-xl">
-                שירותי המשרד
+                השירותים שלי
               </h2>
               <p className="lead">
                 מעטפת מלאה של פתרונות עיצוב המותאמים אישית לצרכים, לתקציב
@@ -265,25 +209,28 @@ export default function Page() {
               </p>
             </div>
             <ul className="srv-grid">
-              {SERVICES.map((s, i) => (
+              {SERVICES.map((s) => (
                 <li key={s.title} className="srv rv">
                   <div className="srv-img">
                     <img
-                      src={`/img/${s.img}-sm.webp`}
+                      src={`/img/${s.img}.webp`}
                       alt=""
                       loading="lazy"
-                      width={800}
-                      height={533}
+                      width={900}
+                      height={600}
                     />
                   </div>
-                  <span className="srv-n" aria-hidden="true">
-                    0{i + 1}
-                  </span>
-                  <h3>{s.title}</h3>
-                  <p>{s.text}</p>
-                  <a href="#form" className="link">
-                    לפרטים נוספים <span aria-hidden="true">←</span>
-                  </a>
+                  <div className="srv-txt">
+                    <h3>{s.title}</h3>
+                    <p>{s.text}</p>
+                    <a
+                      href="#form"
+                      className="link"
+                      aria-label={`לפרטים נוספים על ${s.title}`}
+                    >
+                      לפרטים נוספים <span aria-hidden="true">←</span>
+                    </a>
+                  </div>
                 </li>
               ))}
             </ul>
@@ -296,18 +243,18 @@ export default function Page() {
           formId="contact-top"
           eyebrow="פגישת ייעוץ"
           title="בואו נתחיל לדבר על החלום שלכם"
-          lead="השאירו פרטים ונחזור אליכם לשיחת ייעוץ קצרה שבה נבין יחד איך אפשר להפוך את החלל שלכם למדויק עבורכם."
+          lead="השאירו פרטים ואחזור אליכם לשיחת ייעוץ קצרה שבה נבין יחד איך אפשר להפוך את החלל שלכם למדויק עבורכם."
           cta="דברו איתי"
         />
 
-        {/* PROCESS (pinned) */}
-        <ProcessStory />
+        {/* PROCESS */}
+        <Process />
 
         {/* VIDEO REVIEWS */}
         <section className="sec alt reels" id="reviews" aria-labelledby="rv-t">
           <div className="wrap">
             <div className="sec-head center rv">
-              <p className="eyebrow c">מה אומרים עלינו</p>
+              <p className="eyebrow c">מה אומרים עליי</p>
               <h2 id="rv-t" className="h-xl">
                 הסיפורים מאחורי העיצוב
               </h2>
@@ -328,7 +275,7 @@ export default function Page() {
                 פרויקטים נבחרים
               </h2>
               <p className="lead">
-                הצצה לחלק מהחללים שעיצבנו לאחרונה, כל אחד מהם מספר סיפור אחר
+                הצצה לחלק מהחללים שעיצבתי לאחרונה, כל אחד מהם מספר סיפור אחר
                 ומותאם אישית ללקוח.
               </p>
             </div>
@@ -337,19 +284,19 @@ export default function Page() {
         </section>
 
         {/* MARQUEE + TOURS */}
-        <section className="strips alt" aria-label="הצצה לפרויקטים">
+        <section className="strips" aria-label="הצצה לפרויקטים">
           {[STRIP_1, STRIP_2].map((row, r) => (
             <div className="strip-wrap" key={r} aria-hidden="true">
               <div className={`strip${r ? " strip-2" : ""}`}>
                 {[...row, ...row].map((n, i) => (
                   <figure key={i}>
                     <img
-                      src={`/img/${n}.webp`}
+                      src={photo(n)}
                       alt=""
                       loading="lazy"
                       decoding="async"
-                      width={400}
-                      height={300}
+                      width={TALL.has(n) ? 347 : 780}
+                      height={520}
                     />
                   </figure>
                 ))}
@@ -358,17 +305,17 @@ export default function Page() {
           ))}
           <div className="wrap tours">
             <h3 className="h-md rv">סיור בפרויקטים</h3>
-            <VideoGrid items={TOURS} two />
+            <VideoGrid items={TOURS} />
           </div>
         </section>
 
         {/* WRITTEN REVIEWS */}
-        <section className="sec reviews" aria-labelledby="tr-t">
+        <section className="sec alt reviews" aria-labelledby="tr-t">
           <div className="wrap">
             <div className="sec-head rv">
               <p className="eyebrow">לקוחות ממליצים</p>
               <h2 id="tr-t" className="h-xl">
-                מה אומרים עלינו
+                מה אומרים עליי
               </h2>
             </div>
             <Reviews />
@@ -376,7 +323,7 @@ export default function Page() {
         </section>
 
         {/* FAQ */}
-        <section className="sec alt faq" id="faq" aria-labelledby="faq-t">
+        <section className="sec faq" id="faq" aria-labelledby="faq-t">
           <div className="wrap faq-in">
             <div className="sec-head rv">
               <p className="eyebrow">שאלות ותשובות</p>
@@ -403,8 +350,8 @@ export default function Page() {
           formId="contact-bottom"
           eyebrow="בואו נתחיל"
           title="בואו נתחיל לעצב את הבית שלכם"
-          lead="השאירו פרטים ונחזור אליכם בהקדם לשיחת ייעוץ ראשונית ללא התחייבות."
-          cta="שלח"
+          lead="השאירו פרטים ואחזור אליכם לשיחת ייעוץ ראשונית ללא התחייבות."
+          cta="דברו איתי"
         />
       </main>
 

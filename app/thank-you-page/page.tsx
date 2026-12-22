@@ -24,10 +24,10 @@ export default function ThankYou() {
             className="logo"
             aria-label="לירון חן, עיצוב פנים. חזרה לדף הבית"
           >
-            <img src="/img/lwb.png" alt="" width={150} height={88} />
+            <img src="/img/lb.png" alt="" width={300} height={476} />
           </a>
           <div className="hdr-cta">
-            <a className="btn btn-ghost btn-sm" href="/">
+            <a className="btn btn-line btn-sm" href="/">
               חזרה לדף הבית
             </a>
           </div>
@@ -35,22 +35,11 @@ export default function ThankYou() {
       </header>
       <main id="main">
         <section className="ty-hero" aria-labelledby="ty-t">
-          <img
-            className="ty-bg"
-            src="/img/p-hitower-sm.webp"
-            alt=""
-            aria-hidden="true"
-          />
           <div className="wrap ty-in">
-            <span className="lt-orn" aria-hidden="true">
-              <i />
-            </span>
             <h1 id="ty-t" className="ty-title">
               תודה רבה שהשארתם פרטים
             </h1>
-            <p className="ty-sub">
-              לירון תחזור אליכם בהקדם. רוצים לדבר כבר עכשיו?
-            </p>
+            <p className="ty-sub">אחזור אליכם אישית. רוצים לדבר כבר עכשיו?</p>
             <ul className="ty-circles">
               <li>
                 <a
@@ -82,7 +71,7 @@ export default function ThankYou() {
         <section className="sec alt reels" aria-labelledby="rv-t">
           <div className="wrap">
             <div className="sec-head center rv">
-              <p className="eyebrow c">מה אומרים עלינו</p>
+              <p className="eyebrow c">מה אומרים עליי</p>
               <h2 id="rv-t" className="h-xl">
                 הסיפורים מאחורי העיצוב
               </h2>
@@ -102,14 +91,14 @@ export default function ThankYou() {
                 פרויקטים נבחרים
               </h2>
               <p className="lead">
-                הצצה לחלק מהחללים שעיצבנו לאחרונה, כל אחד מהם מספר סיפור אחר
+                הצצה לחלק מהחללים שעיצבתי לאחרונה, כל אחד מהם מספר סיפור אחר
                 ומותאם אישית ללקוח.
               </p>
             </div>
             <Projects />
             <div className="tours ty-tours">
               <h3 className="h-md rv">סיור בפרויקטים</h3>
-              <VideoGrid items={TOURS} two />
+              <VideoGrid items={TOURS} />
             </div>
           </div>
         </section>

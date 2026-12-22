@@ -38,16 +38,10 @@ export default function CookieBanner() {
       className="cookie"
       role="dialog"
       aria-modal="false"
-      aria-labelledby="ck-t"
+      aria-label="הודעת עוגיות"
     >
-      <h2 id="ck-t">האתר משתמש בעוגיות</h2>
-      {/* Two short paragraphs: one long block would become the page's largest text (LCP) on phones. */}
       <p>
-        אנחנו משתמשים בעוגיות הכרחיות לתפעול האתר, ובאישורך גם בעוגיות סטטיסטיקה
-        ושיווק לשיפור החוויה.
-      </p>
-      <p>
-        אפשר לשנות את הבחירה בכל עת בתחתית הדף. לפרטים:{" "}
+        האתר משתמש בעוגיות.{" "}
         <a
           href="#privacy"
           onClick={(e) => {
@@ -57,22 +51,19 @@ export default function CookieBanner() {
             );
           }}
         >
-          מדיניות הפרטיות
+          פרטים
         </a>
-        .
       </p>
       <div className="row">
         <button
-          className="btn btn-solid btn-sm"
           onClick={() => {
             save("all");
             setShow(false);
           }}
         >
-          אישור הכל
+          אישור
         </button>
         <button
-          className="btn btn-ghost btn-sm"
           onClick={() => {
             save("essential");
             setShow(false);

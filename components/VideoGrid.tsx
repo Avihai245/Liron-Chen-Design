@@ -5,13 +5,7 @@ import { IconPlay } from "./Icons";
 type V = { src: string; poster: string; label: string };
 
 /** A fixed grid of vertical videos. Muted previews play in view; a tap opens the full video with sound. */
-export default function VideoGrid({
-  items,
-  two = false,
-}: {
-  items: V[];
-  two?: boolean;
-}) {
+export default function VideoGrid({ items }: { items: V[] }) {
   const grid = useRef<HTMLUListElement>(null);
   const [open, setOpen] = useState<V | null>(null);
 
@@ -73,7 +67,7 @@ export default function VideoGrid({
 
   return (
     <>
-      <ul ref={grid} className={`vgrid${two ? " two" : ""}`}>
+      <ul ref={grid} className="vgrid">
         {items.map((it) => (
           <li key={it.src} className="rv">
             <button
@@ -93,11 +87,11 @@ export default function VideoGrid({
               />
               <span className="vov">
                 <span className="vplay-ic">
-                  <IconPlay size={22} />
+                  <IconPlay size={20} />
                 </span>
-                <span className="vlabel">{it.label}</span>
               </span>
             </button>
+            <p className="vlabel">{it.label}</p>
           </li>
         ))}
       </ul>
