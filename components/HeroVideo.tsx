@@ -2,85 +2,63 @@
 import { useEffect, useRef, useState } from "react";
 import { IconPause, IconPlay } from "./Icons";
 
+/*
+ * The video tag is plain HTML with autoplay, muted and playsinline as real attributes, so the
+ * browser starts it by itself while the page loads, with no script involved. React never touches it.
+ */
+const VIDEO = `<video class="hero-v" autoplay muted loop playsinline webkit-playsinline preload="auto" disablepictureinpicture disableremoteplayback><source media="(max-width: 760px)" src="/videos/hero-m2.mp4" type="video/mp4"><source src="/videos/hero-d2.mp4" type="video/mp4"></video>`;
+
+/*
+ * iPhone in low power mode refuses to autoplay any video. Then the same clip is shown as a moving
+ * picture, which is allowed, until the first touch lets the real video start.
+ */
+const START = `(function(){var b=document.querySelector(".hero-media"),v=b&&b.querySelector("video");if(!v)return;v.muted=true;v.addEventListener("playing",function(){var i=b.querySelector("img");if(i)i.remove()});var go=window.__heroPlay=function(){if(!v.paused||b.dataset.off||document.documentElement.classList.contains("a11y-still"))return;var p=v.play();if(p&&p.catch)p.catch(function(e){if(e.name==="NotAllowedError"&&!b.dataset.off&&!b.querySelector("img")){var i=new Image();i.alt="";i.src="/img/hero-live.webp";b.appendChild(i)}})};go();v.addEventListener("canplay",go);["touchend","click","keydown","pageshow"].forEach(function(t){addEventListener(t,go,{passive:true})});document.addEventListener("visibilitychange",function(){if(!document.hidden)go()})})();`;
+
 export default function HeroVideo() {
-  const d = useRef<HTMLVideoElement>(null);
-  const m = useRef<HTMLVideoElement>(null);
+  const box = useRef<HTMLDivElement>(null);
   const [paused, setPaused] = useState(false);
 
+  // Keep the button in step with the video, also when the accessibility menu stops it.
   useEffect(() => {
-    // iOS only autoplays a video that is muted as an attribute; React sets just the property.
-    const mobile = window.matchMedia("(max-width: 760px)").matches;
-    const v = mobile ? m.current : d.current;
-    const other = mobile ? d.current : m.current;
-    other?.removeAttribute("autoplay");
+    const v = box.current?.querySelector("video");
     if (!v) return;
-    v.muted = true;
-    v.defaultMuted = true;
-    v.setAttribute("muted", "");
-    v.setAttribute("playsinline", "");
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-      v.pause();
-      setPaused(true);
-      return;
-    }
-    // The inline script below already set the source while the page was still loading;
-    // this is the fallback if it did not run.
-    const src = mobile ? "/videos/hero-m2.mp4" : "/videos/hero-d2.mp4";
-    const tryPlay = () => v.play().catch(() => {});
-    if (!v.getAttribute("src")) {
-      v.src = src;
-      v.load();
-    }
-    v.addEventListener("loadeddata", tryPlay, { once: true });
-    tryPlay();
-    // Low power mode blocks autoplay until the first touch or scroll.
-    const kick = () => {
-      if (v.paused) tryPlay();
-    };
-    const opts = { once: true, passive: true } as const;
-    window.addEventListener("touchstart", kick, opts);
-    window.addEventListener("scroll", kick, opts);
-    document.addEventListener("visibilitychange", kick);
+    const off = () => setPaused(true);
+    const on = () => setPaused(false);
+    v.addEventListener("pause", off);
+    v.addEventListener("playing", on);
     return () => {
-      window.removeEventListener("touchstart", kick);
-      window.removeEventListener("scroll", kick);
-      document.removeEventListener("visibilitychange", kick);
+      v.removeEventListener("pause", off);
+      v.removeEventListener("playing", on);
     };
   }, []);
 
+  const stop = () => {
+    const b = box.current;
+    if (!b) return;
+    b.dataset.off = "1";
+    b.querySelector("img")?.remove();
+    b.querySelector("video")?.pause();
+    setPaused(true);
+  };
   const toggle = () => {
-    const vs = [d.current, m.current];
-    if (paused) vs.forEach((v) => v?.play().catch(() => {}));
-    else vs.forEach((v) => v?.pause());
-    setPaused(!paused);
+    const b = box.current;
+    if (!b) return;
+    if (!paused) return stop();
+    delete b.dataset.off;
+    (window as unknown as { __heroPlay?: () => void }).__heroPlay?.();
+    setPaused(false);
   };
 
   return (
     <>
-      <div className="hero-media" aria-hidden="true">
-        <video
-          ref={d}
-          className="d"
-          muted
-          loop
-          playsInline
-          preload="none"
-        ></video>
-        <video
-          ref={m}
-          className="m"
-          muted
-          loop
-          playsInline
-          preload="none"
-        ></video>
-      </div>
-      {/* Starts the right video as soon as the HTML is parsed, without waiting for the page's scripts. */}
-      <script
-        dangerouslySetInnerHTML={{
-          __html: `(function(){try{if(matchMedia("(prefers-reduced-motion: reduce)").matches)return;var m=matchMedia("(max-width: 760px)").matches;var v=document.querySelector(".hero-media ."+(m?"m":"d"));if(!v)return;v.muted=true;v.setAttribute("muted","");v.setAttribute("playsinline","");v.setAttribute("autoplay","");v.preload="auto";v.src=m?"/videos/hero-m2.mp4":"/videos/hero-d2.mp4";var p=v.play();if(p&&p.catch)p.catch(function(){})}catch(e){}})();`,
-        }}
+      <div
+        ref={box}
+        className="hero-media"
+        aria-hidden="true"
+        suppressHydrationWarning
+        dangerouslySetInnerHTML={{ __html: VIDEO }}
       />
+      <script dangerouslySetInnerHTML={{ __html: START }} />
       <button
         className="hero-pause"
         onClick={toggle}

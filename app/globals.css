@@ -348,14 +348,15 @@ q {
   background: var(--bg-3) url("/videos/hero-poster-d2.jpg") center / cover
     no-repeat;
 }
-.hero-media video {
+.hero-media video,
+.hero-media img {
   position: absolute;
   inset: 0;
   width: 100%;
   height: 100%;
   object-fit: cover;
 }
-.hero-media .m {
+.hero-media video::-webkit-media-controls-start-playback-button {
   display: none;
 }
 .hero-in {
@@ -448,12 +449,6 @@ q {
     height: 43svh;
     min-height: 230px;
     background-image: url("/videos/hero-poster-m2.jpg");
-  }
-  .hero-media .d {
-    display: none;
-  }
-  .hero-media .m {
-    display: block;
   }
   .hero-in {
     padding: 24px 0 20px;
@@ -2145,4 +2140,7 @@ body:has(.cookie) .fab {
     height: 36svh;
     min-height: 230px;
   }
+}
+html.a11y-still .hero-media img {
+  display: none;
 }
