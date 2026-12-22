@@ -159,9 +159,9 @@ export const TOURS = [
     label: "שיפוץ דירה בפתח תקווה",
   },
   {
-    src: "/videos/tour-rooms.mp4",
-    poster: "/videos/tour-rooms.jpg",
-    label: "חדרי שינה וחדר רחצה",
+    src: "/videos/tour-rooms2.mp4",
+    poster: "/videos/tour-rooms2.jpg",
+    label: "חדר הורים וחדרי ילדים",
   },
 ];
 
