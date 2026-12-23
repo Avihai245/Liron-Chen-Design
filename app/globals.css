@@ -663,8 +663,9 @@ q {
     width: 100%;
   }
   .ticks {
+    grid-template-columns: max-content 1fr;
     font-size: 16px;
-    gap: 8px 12px;
+    gap: 8px 14px;
     margin: 18px 0 24px;
   }
 }
@@ -2143,4 +2144,12 @@ body:has(.cookie) .fab {
 }
 html.a11y-still .hero-media img {
   display: none;
+}
+@media (max-width: 375px) {
+  .ticks {
+    font-size: 15px;
+  }
+  .ticks li {
+    gap: 7px;
+  }
 }
